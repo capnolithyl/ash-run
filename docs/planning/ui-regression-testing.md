@@ -63,3 +63,20 @@ viewport locally, use `npm run test:ui -- --project=preset-1280x720-chromium`.
 This reduces elapsed wait rather than total browser work: extra independent
 runner setup may increase total Actions minutes. New viewport projects are
 automatically included without editing the workflow.
+
+### Boot and screenshot stability
+
+Phaser's registered audio/sprite assets are loaded once by Phaser; the DOM
+cache does not duplicate them or re-preload the browser's JS/CSS graph.
+The title and commander-selection UI art, cursor and font cache is still
+awaited before the interactive title; unrelated optional art/media warms with
+bounded concurrency afterward. A stalled optional browser cache entry has
+a timeout and warning instead of blocking the remaining queue indefinitely.
+Live startup checks use the same 45-second title readiness assertion, including
+combat fixtures, rather than a shorter conflicting cold-boot allowance.
+
+Visual scenes run independently so one stale screenshot cannot suppress every
+following scene. The title backdrop is loaded/decoded before screenshot
+comparison. The six Windows title baselines were refreshed from the actual
+CI artifacts for run 53158834492 after reviewing the intended CSS splash
+backdrop versus the obsolete black background; no screenshot tolerance changed.

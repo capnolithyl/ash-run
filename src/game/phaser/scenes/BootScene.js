@@ -1,8 +1,9 @@
 import Phaser from "phaser";
-import { preloadAssetManifest, waitForBootFonts } from "../../boot/assetPreloader.js";
+import { preloadAssetManifest, partitionBootCacheManifest, selectBootCacheManifest, waitForBootFonts } from "../../boot/assetPreloader.js";
 import { ASSET_PRELOAD_MANIFEST } from "../generated/assetPreloadManifest.js";
 import {
   getSplashAssetKey,
+  getPhaserBootAssetUrls,
   preloadAudioAssets,
   preloadSplashAssets,
   preloadSpriteAssets,
@@ -66,7 +67,8 @@ export class BootScene extends Phaser.Scene {
     this.scale.on("resize", this.handleResize, this);
     this.handleResize(this.scale.gameSize);
 
-    const loadingPromise = this.startBootPreloading();
+    const {blocking, background} = partitionBootCacheManifest(selectBootCacheManifest(ASSET_PRELOAD_MANIFEST, getPhaserBootAssetUrls()));
+    const loadingPromise = this.startBootPreloading(blocking);
     await this.showSplashScreen(SPLASH_ASSET_IDS.STUDIO_LOGO);
     await this.showSplashScreen(SPLASH_ASSET_IDS.GAME_LOGO, {
       waitForLoad: true,
@@ -75,6 +77,10 @@ export class BootScene extends Phaser.Scene {
 
     this.scene.start("ShellScene");
     await this.controller?.initialize?.();
+    // Non-menu art and unregistered media are optional cache warming. Keep it
+    // off the startup critical path while preserving real on-demand loading.
+    void preloadAssetManifest(background, {concurrency:2, logger:BOOT_ASSET_LOGGER})
+      .catch((error)=>console.warn("[boot] Background cache warming failed", error));
   }
 
   handleResize(gameSize) {
@@ -167,11 +173,11 @@ export class BootScene extends Phaser.Scene {
     this.updateProgressBarFill();
   }
 
-  startBootPreloading() {
+  startBootPreloading(blockingManifest) {
     const phaserLoadPromise = this.loadRemainingAssets((progress) => {
       this.updateBootProgress("phaser", progress);
     });
-    const folderLoadPromise = preloadAssetManifest(ASSET_PRELOAD_MANIFEST, {
+    const folderLoadPromise = preloadAssetManifest(blockingManifest, {
       onProgress: ({ progress }) => this.updateBootProgress("folder", progress),
       logger: BOOT_ASSET_LOGGER,
     });

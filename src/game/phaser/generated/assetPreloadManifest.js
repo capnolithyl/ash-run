@@ -2025,7 +2025,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/boot/assetPreloader.js",
     "kind": "script",
-    "byteSize": 11117,
+    "byteSize": 11392,
     "environment": "development"
   },
   {
@@ -2205,7 +2205,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/assets.js",
     "kind": "script",
-    "byteSize": 18798,
+    "byteSize": 19159,
     "environment": "development"
   },
   {
@@ -2295,7 +2295,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/scenes/BootScene.js",
     "kind": "script",
-    "byteSize": 9709,
+    "byteSize": 10272,
     "environment": "development"
   },
   {
@@ -2972,4 +2972,4 @@ export const ASSET_PRELOAD_MANIFEST = [
   }
 ];
 
-export const ASSET_PRELOAD_TOTAL_BYTES = 109672457;
+export const ASSET_PRELOAD_TOTAL_BYTES = 109673656;

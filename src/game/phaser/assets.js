@@ -404,6 +404,14 @@ export const SPRITE_ASSETS = [
 
 export const MUSIC_ASSETS = Object.values(MUSIC_TRACKS);
 
+// Exact resources queued by the boot scene. Keep in sync with the loaders
+// below so the optional folder cache does not queue them a second time.
+export function getPhaserBootAssetUrls() {
+  return [...SPRITE_ASSETS, ...MUSIC_ASSETS, ...SFX_ASSETS,
+    ...Object.values(SPLASH_ASSETS), ...Object.values(BATTLEFIELD_ASSETS)]
+    .map((asset) => asset.url);
+}
+
 export function preloadSpriteAssets(scene) {
   for (const asset of SPRITE_ASSETS) {
     if (!scene.textures.exists(asset.key)) {
