@@ -381,6 +381,13 @@ export const appShellBattleScreenMethods = {
     if (previousBattleSessionKey && previousBattleSessionKey !== currentBattleSessionKey) {
       this.battleDrawers.missionDetailsOpen = false;
     }
+    // The HUD is rebuilt for actual battle updates. Preserve keyboard focus on
+    // the mission drawer within the same battle rather than dropping it to body.
+    const restoreMissionToggleFocus =
+      previousBattleSessionKey === currentBattleSessionKey &&
+      !state.battleUi?.pauseMenuOpen &&
+      this.root.ownerDocument?.activeElement ===
+        this.root.querySelector('[data-action="toggle-mission-details"]');
     const displayContext = this.getDisplayRenderContext?.(state) ?? {};
     this.root.innerHTML = renderBattleHudView(state, {
       suppressLevelUpOverlay,
@@ -403,6 +410,9 @@ export const appShellBattleScreenMethods = {
     }
     this.syncDebugSpawnStatFields();
     this.applyBattleDrawerState();
+    if (restoreMissionToggleFocus) {
+      this.root.querySelector('[data-action="toggle-mission-details"]')?.focus({ preventScroll: true });
+    }
     this.syncSandboxStageField?.();
     if (!state.battleUi?.pauseMenuOpen) {
       this.battleDrawers.debugFieldValues = {};

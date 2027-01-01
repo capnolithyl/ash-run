@@ -16,7 +16,7 @@ export default defineConfig({
   use: {
     baseURL,
     timezoneId: "America/Detroit",
-    trace: "on-first-retry"
+    trace: "retain-on-failure"
   },
   webServer: {
     command: "node scripts/dev-server.mjs",

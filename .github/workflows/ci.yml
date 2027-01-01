@@ -51,9 +51,10 @@ jobs:
     runs-on: windows-latest
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 12
       matrix:
         project: ${{ fromJSON(needs.core.outputs.projects) }}
+        shard: [1, 2]
     env:
       PLAYWRIGHT_WORKERS: '1'
 
@@ -76,14 +77,15 @@ jobs:
       - name: Run Playwright UI suite
         env:
           PROJECT: ${{ matrix.project }}
+          SHARD: ${{ matrix.shard }}
         shell: pwsh
-        run: npm run test:ui -- "--project=$env:PROJECT"
+        run: npm run test:ui -- "--project=$env:PROJECT" --fully-parallel "--shard=$env:SHARD/2"
 
       - name: Upload Playwright artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-artifacts-${{ matrix.project }}
+          name: playwright-artifacts-${{ matrix.project }}-shard-${{ matrix.shard }}
           path: |
             playwright-report
             test-results

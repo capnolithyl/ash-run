@@ -16,14 +16,20 @@ async function skipTutorialPromptIfShown(page) {
 }
 
 async function pressTestGamepadButton(page, buttonIndex) {
-  await page.evaluate((index) => {
+  // Synchronize with the game's animation-frame input poll, not a wall-clock
+  // pulse that can be missed entirely under software rendering.
+  await page.evaluate(async (index) => {
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
     window.__testGamepadButtons[index].pressed = true;
+    try {
+      await nextFrame();
+      await nextFrame();
+    } finally {
+      window.__testGamepadButtons[index].pressed = false;
+    }
+    await nextFrame();
+    await nextFrame();
   }, buttonIndex);
-  await page.waitForTimeout(180);
-  await page.evaluate((index) => {
-    window.__testGamepadButtons[index].pressed = false;
-  }, buttonIndex);
-  await page.waitForTimeout(80);
 }
 
 async function getTitleLayoutSnapshot(page) {
@@ -265,9 +271,7 @@ test("commander select opens with cached art and stable layout", async ({ page }
   await page.evaluate(() => {
     document.querySelector('[data-action="commander-slider-next"]')?.click();
   });
-  await page.waitForTimeout(120);
-
-  expect(await getVisibleCommanderDetailOverlays(page)).toEqual([]);
+  await expect.poll(() => getVisibleCommanderDetailOverlays(page), { timeout: 3000 }).toEqual([]);
 });
 
 test("new run flow reaches battle from the live app", async ({ page }) => {
@@ -371,6 +375,7 @@ test("mission details toggle, persist through battle renders, avoid controls, an
   }
 
   await page.evaluate(() => window.__ASH_RUN_DEV__.controller.emit());
+  await expect(toggle).toBeFocused();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toBeVisible();
 
@@ -531,22 +536,29 @@ test("highlighted tutorial commands keep the fitted battlefield camera stable", 
 
   await page.evaluate(() => {
     const scene = window.__ASH_RUN_DEV__.game.scene.getScene("BattleScene");
-    const startedAt = performance.now();
     const samples = [];
     window.__tutorialCameraSampling = { done: false, samples };
 
-    const sample = () => {
-      samples.push({ x: scene.cameras.main.scrollX, y: scene.cameras.main.scrollY });
-      if (performance.now() - startedAt < 500) {
-        requestAnimationFrame(sample);
-      } else {
-        window.__tutorialCameraSampling.done = true;
-      }
+    // Measure from the real click, even if actionability takes several frames.
+    const startSampling = (event) => {
+      if (!event.target.closest('[data-action="redo-move"]')) return;
+      document.removeEventListener("click", startSampling, true);
+      const startedAt = performance.now();
+      const sample = () => {
+        samples.push({ x: scene.cameras.main.scrollX, y: scene.cameras.main.scrollY });
+        if (performance.now() - startedAt < 500) {
+          requestAnimationFrame(sample);
+        } else {
+          window.__tutorialCameraSampling.done = true;
+        }
+      };
+      sample();
     };
-    requestAnimationFrame(sample);
+    document.addEventListener("click", startSampling, true);
   });
 
-  await page.locator('[data-action="redo-move"]').click({ force: true });
+  await page.locator('[data-action="redo-move"]').click();
+  await expect(page.locator('[data-action="redo-move"]')).toHaveCount(0);
   await page.waitForFunction(() => window.__tutorialCameraSampling?.done === true);
 
   const cameraMotion = await page.evaluate(() => {
