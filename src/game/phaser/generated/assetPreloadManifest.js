@@ -2029,6 +2029,12 @@ export const ASSET_PRELOAD_MANIFEST = [
     "environment": "development"
   },
   {
+    "url": "./src/game/boot/wallClockSplash.js",
+    "kind": "script",
+    "byteSize": 1413,
+    "environment": "development"
+  },
+  {
     "url": "./src/game/content/buildings.js",
     "kind": "script",
     "byteSize": 4465,
@@ -2295,7 +2301,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/scenes/BootScene.js",
     "kind": "script",
-    "byteSize": 10272,
+    "byteSize": 10587,
     "environment": "development"
   },
   {
@@ -2972,4 +2978,4 @@ export const ASSET_PRELOAD_MANIFEST = [
   }
 ];
 
-export const ASSET_PRELOAD_TOTAL_BYTES = 109676211;
+export const ASSET_PRELOAD_TOTAL_BYTES = 109677939;
