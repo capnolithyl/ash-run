@@ -48,3 +48,18 @@ Ash Run now has Playwright coverage for both live flows and deterministic screen
 ## CI expectation
 
 The GitHub Actions workflow runs the Playwright suite on Windows so the committed `win32` baselines stay authoritative.
+
+CI discovers the named projects from `playwright.config.js` once after dependency
+installation. Core validation (unit tests, full-playthrough smoke, build and
+unused-code sweep) runs once on Windows. After it succeeds, up to six independent
+Windows runners execute one Playwright viewport project each; individual
+projects retain a single worker and their original test coverage and baselines.
+Each project uploads its own uniquely named Playwright artifact even on failure.
+The final `validate` check remains successful only when both core and every
+browser matrix member succeed; skipped or cancelled checks are not treated as
+passes. Local `npm run test:ui` still runs all projects. For an individual
+viewport locally, use `npm run test:ui -- --project=preset-1280x720-chromium`.
+
+This reduces elapsed wait rather than total browser work: extra independent
+runner setup may increase total Actions minutes. New viewport projects are
+automatically included without editing the workflow.

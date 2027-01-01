@@ -7,8 +7,55 @@ on:
   pull_request:
 
 jobs:
-  validate:
+  core:
     runs-on: windows-latest
+    outputs:
+      projects: ${{ steps.browser-projects.outputs.projects }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Discover browser projects
+        id: browser-projects
+        shell: pwsh
+        run: |
+          node --input-type=module -e "import config from './playwright.config.js'; const names=config.projects.map(p=>p.name); if (!names.length || names.some(n=>!n) || new Set(names).size!==names.length) throw Error('Missing or duplicate Playwright project names'); console.log('projects='+JSON.stringify(names))" >> $env:GITHUB_OUTPUT
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run full playthrough smoke
+        run: npm run test:playthrough
+
+      - name: Run build
+        run: npm run build
+
+      - name: Run unused-code sweep
+        shell: pwsh
+        run: |
+          $env:NODE_OPTIONS='--experimental-require-module'
+          npm run check:unused
+
+  browser:
+    needs: core
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        project: ${{ fromJSON(needs.core.outputs.projects) }}
+    env:
+      PLAYWRIGHT_WORKERS: '1'
 
     steps:
       - name: Checkout
@@ -26,29 +73,33 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install chromium
 
-      - name: Run unit tests
-        run: npm test
-
-      - name: Run full playthrough smoke
-        run: npm run test:playthrough
-
-      - name: Run build
-        run: npm run build
-
-      - name: Run unused-code sweep
-        shell: pwsh
-        run: |
-          $env:NODE_OPTIONS='--experimental-require-module'
-          npm run check:unused
-
       - name: Run Playwright UI suite
-        run: npm run test:ui
+        env:
+          PROJECT: ${{ matrix.project }}
+        shell: pwsh
+        run: npm run test:ui -- "--project=$env:PROJECT"
 
       - name: Upload Playwright artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-artifacts
+          name: playwright-artifacts-${{ matrix.project }}
           path: |
             playwright-report
             test-results
+
+  # Keep the single original required check, including every matrix member.
+  validate:
+    if: ${{ always() }}
+    needs: [core, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all checks to succeed
+        env:
+          CORE_RESULT: ${{ needs.core.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: |
+          if [ "$CORE_RESULT" != success ] || [ "$BROWSER_RESULT" != success ]; then
+            echo "Core: $CORE_RESULT, browser matrix: $BROWSER_RESULT"
+            exit 1
+          fi

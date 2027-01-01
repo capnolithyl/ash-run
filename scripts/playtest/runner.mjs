@@ -345,16 +345,34 @@ export async function runSimulation(config={}, {onLlmDecision}={}){
         stage.survivors=alive(s).length;
         stage.playerLosses=[...initialIds].filter(id=>!s.player.units.some(u=>u.id===id&&u.current.hp>0)).length;
         stage.endRoster=count(alive(s),"unitTypeId");
-        await controller.persistCurrentRun();
-        if(s.victory.winner==="player"){
-          await controller.advanceRun();
-          report.mapsCleared=controller.state.runState.mapIndex;
-          await progressReward(controller,profile,rng,report,llm);
-        }
-        stage.credits=controller.state.metaState.metaCurrency-startingIntel;
-        stage.elapsedMs=Math.round(performance.now()-stageStart);
+        // A resolved battle stays resolved even if persistence, advancement
+        // or the following reward decision fails. Preserve balance evidence.
+        const completedStage=stage;
+        const won=s.victory.winner==="player";
         stage=null;
         battle=null;
+        let phase="save";
+        try{
+          await controller.persistCurrentRun();
+          if(won){
+            phase="advance";
+            await controller.advanceRun();
+            report.mapsCleared=controller.state.runState.mapIndex;
+          }
+        }catch(error){
+          report.progressionFailure={afterStage:completedStage.stage,mapId:completedStage.mapId,phase,reason:error.message};
+          throw error;
+        }finally{
+          completedStage.credits=controller.state.metaState.metaCurrency-startingIntel;
+          completedStage.elapsedMs=Math.round(performance.now()-stageStart);
+        }
+        if(won){
+          try{await progressReward(controller,profile,rng,report,llm);}
+          catch(error){
+            report.progressionFailure={afterStage:completedStage.stage,mapId:completedStage.mapId,phase:"reward",reason:error.message};
+            throw error;
+          }
+        }
       }
       report.outcome=controller.state.runStatus==="complete"?"clear":"defeat";
     }catch(error){
@@ -378,7 +396,7 @@ export async function runSimulation(config={}, {onLlmDecision}={}){
     report.playerTurnsCompleted=report.stages.reduce((sum,m)=>sum+(m.playerTurnsCompleted??0),0);
     report.actions=report.stages.reduce((sum,m)=>sum+m.trace.length,0);
     report.elapsedMs=Math.round(performance.now()-started);
-    report.traceDigest=digest({config:options,runSeed:report.runSeed,mapSequence:report.mapSequence,stages:report.stages.map(({elapsedMs,...r})=>r),rewards:report.rewards,gear:report.gear,credits:report.credits,outcome:report.outcome});
+    report.traceDigest=digest({config:options,runSeed:report.runSeed,mapSequence:report.mapSequence,stages:report.stages.map(({elapsedMs,...r})=>r),rewards:report.rewards,gear:report.gear,credits:report.credits,outcome:report.outcome,progressionFailure:report.progressionFailure});
     return report;
   });
 }

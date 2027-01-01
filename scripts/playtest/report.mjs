@@ -32,6 +32,10 @@ export function summarize(runs){
     if(["stalled","error"].includes(m.outcome))flags.push({type:m.config.profile==="llm"&&m.reason?.startsWith("LLM ")?"LLM_POLICY_ERROR":m.outcome.toUpperCase(),map:m.mapId,config:m.config,reason:m.reason});
   }
   for(const r of runs.filter(r=>r.outcome==="error"&&!r.stages.length))flags.push({type:"SETUP_ERROR",config:r.config,reason:r.reason});
+  for(const r of runs.filter(r=>r.progressionFailure)){
+    const f=r.progressionFailure;
+    flags.push({type:r.config.profile==="llm"&&f.reason.startsWith("LLM ")?"LLM_PROGRESSION_ERROR":"PROGRESSION_ERROR",map:f.mapId,config:r.config,phase:f.phase,reason:f.reason});
+  }
   const rewards={};
   for(const r of runs)for(const v of r.rewards){
     for(const id of v.offeredKinds??v.offered){rewards[id]??={offered:0,chosen:0};rewards[id].offered++;}

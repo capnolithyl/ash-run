@@ -126,3 +126,21 @@ test("CLI worker streams LLM progress and writes a case report",async()=>{
     }finally{await rm(dir,{recursive:true,force:true});}
   });
 });
+
+test("invalid post-win reward choices preserve actual map victory and AFK exploit evidence",async()=>{
+  const [seed]=await findMatchedSeeds({firstFamily:"cauldron",count:1});
+  await withModel(body=>body.messages[1].content.startsWith("Decision: choose run reward")?reply(-1):reply(0),async(llm)=>{
+    const result=await runSimulation({seed,profile:"llm",llm,maxTurns:8,timeoutMs:90000});
+    assert.equal(result.outcome,"error");
+    assert.equal(result.mapsCleared,1);
+    assert.equal(result.stages.length,1);
+    assert.equal(result.stages[0].outcome,"win");
+    assert.equal(result.progressionFailure.phase,"reward");
+    assert.match(result.progressionFailure.reason,/no valid legal choice/);
+    const summary=summarize([result]);
+    assert.equal(summary.stages[1].wins,1);
+    assert.ok(summary.flags.some(f=>f.type==="AFK_SURVIVAL_WIN"));
+    assert.ok(summary.flags.some(f=>f.type==="LLM_PROGRESSION_ERROR"));
+    assert.equal(result.stages[0].credits,result.credits);
+  });
+});
