@@ -232,6 +232,25 @@ export function choosePlan(state,profile,rng) {
   }
   return best;
 }
+// The LLM sees the complete legal menu, not the scripted bot's ranked shortlist.
+export function listLegalPlans(state, unitId = null) {
+  const plans = [];
+  for (const unit of getReadyPlayerUnits(state)) {
+    if (unitId && unit.id !== unitId) continue;
+    for (const tile of getReachableTiles(state,unit,unit.stats.movement+getMovementModifier(state,unit))) {
+      const {view,unit:at}=atPosition(state,unit,tile);
+      for (const {score,...action} of actionsAt(view,at,PROFILES.balanced)) {
+        const target=action.target && [...view.player.units,...view.enemy.units].find(u=>u.id===action.target);
+        const forecast=action.kind==="attack" && target ? getAttackForecast(view,at,target) : null;
+        plans.push({...action,unitId:unit.id,x:tile.x,y:tile.y,forecast:forecast ? {dealt:forecast.dealt,received:forecast.received} : null});
+      }
+    }
+  }
+  return plans;
+}
+export function listActualActions(state,unit) {
+  return actionsAt(state,unit,PROFILES.balanced).map(({score,...action})=>action);
+}
 export function chooseActualAction(state,unit,profile,rng,preferred) {
   const actions=actionsAt(state,unit,profile);
   const same=actions.find(a=>a.kind===preferred.kind&&a.target===preferred.target&&

@@ -25,11 +25,11 @@ export function summarize(runs){
   const maps=runs.flatMap(r=>r.stages.map(m=>({...m,config:r.config,traceDigest:r.traceDigest})));
   const flags=[];
   for(const m of maps){
-    if(m.goal==="survive"&&m.config.profile==="afk"&&m.outcome==="win")flags.push({type:"AFK_SURVIVAL_WIN",map:m.mapId,config:m.config,digest:m.traceDigest,turns:m.turns,damageTaken:m.damageTaken,survivors:m.survivors});
-    if(m.goal==="survive"&&["avoiding","cheese","passive"].includes(m.config.profile)&&m.outcome==="win"&&m.firstDamageTurn===null)flags.push({type:"DAMAGE_FREE_SURVIVAL",map:m.mapId,config:m.config,digest:m.traceDigest});
+    if(m.goal==="survive"&&(m.config.profile==="afk"||(m.trace?.length&&m.trace.every(e=>e.action==="end-turn")))&&m.outcome==="win")flags.push({type:"AFK_SURVIVAL_WIN",map:m.mapId,config:m.config,digest:m.traceDigest,turns:m.turns,damageTaken:m.damageTaken,survivors:m.survivors});
+    if(m.goal==="survive"&&["avoiding","cheese","passive","llm"].includes(m.config.profile)&&m.outcome==="win"&&m.firstDamageTurn===null)flags.push({type:"DAMAGE_FREE_SURVIVAL",map:m.mapId,config:m.config,digest:m.traceDigest});
     if(m.outcome==="stalled"&&m.firstContactTurn===null)flags.push({type:"NO_CONTACT_STALL",map:m.mapId,config:m.config,digest:m.traceDigest});
     if(m.cycles>0)flags.push({type:"REPEATED_VISIBLE_STATE",map:m.mapId,config:m.config,repetitions:m.cycles});
-    if(["stalled","error"].includes(m.outcome))flags.push({type:m.outcome.toUpperCase(),map:m.mapId,config:m.config,reason:m.reason});
+    if(["stalled","error"].includes(m.outcome))flags.push({type:m.config.profile==="llm"&&m.reason?.startsWith("LLM ")?"LLM_POLICY_ERROR":m.outcome.toUpperCase(),map:m.mapId,config:m.config,reason:m.reason});
   }
   for(const r of runs.filter(r=>r.outcome==="error"&&!r.stages.length))flags.push({type:"SETUP_ERROR",config:r.config,reason:r.reason});
   const rewards={};
@@ -42,7 +42,11 @@ export function summarize(runs){
     stages:Object.fromEntries(Array.from({length:10},(_,i)=>[i+1,mapRow(maps.filter(m=>m.stage===i+1))])),
     maps:Object.fromEntries(sortedEntries(group(maps,m=>m.mapId)).map(([k,v])=>[k,mapRow(v)])),
     goals:Object.fromEntries(sortedEntries(group(maps,m=>m.goal)).map(([k,v])=>[k,mapRow(v)])),
-    rewards,flags};
+    rewards,flags,llm:runs.some(r=>r.llm)?{
+      runs:runs.filter(r=>r.llm).length,requests:sum(runs,r=>r.llm?.requests??0),invalidResponses:sum(runs,r=>r.llm?.invalidResponses??0),transportErrors:sum(runs,r=>r.llm?.transportErrors??0),
+      reportedUsageRequests:sum(runs,r=>r.llm?.reportedUsageRequests??0),promptTokens:sum(runs,r=>r.llm?.promptTokens??0),
+      completionTokens:sum(runs,r=>r.llm?.completionTokens??0),elapsedMs:sum(runs,r=>r.llm?.elapsedMs??0)
+    }:null};
 }
 const show=(v)=>v===null?"—":String(v);
 export function markdown(summary,revision){
@@ -56,6 +60,10 @@ export function markdown(summary,revision){
     out+=`## ${name}\n\n| ${name} | Attempts | Wins | Losses | Stalls/errors | Win % (resolved) | Mean turns | Mean losses | Mean Intel |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n`;
     for(const [key,r] of Object.entries(rows))out+=`| ${key} | ${r.attempts} | ${r.wins} | ${r.losses} | ${r.stalls+r.errors} | ${show(r.winRate)} | ${show(r.avgTurns)} | ${show(r.avgLosses)} | ${show(r.avgCredits)} |\n`;
     out+="\n";
+  }
+  if(summary.llm){
+    const l=summary.llm;
+    out+=`## LLM policy\n\n${l.runs} cases, ${l.requests} inference requests, ${l.invalidResponses} invalid responses, ${l.transportErrors} transport errors. Inference wall time: ${(l.elapsedMs/1000).toFixed(1)} seconds (sum across requests). Reported tokens: ${l.promptTokens} prompt / ${l.completionTokens} completion across ${l.reportedUsageRequests} requests with usage counters. Missing usage is not zero-token inference. See per-case JSON for choices and short tactical explanations. Model output is not guaranteed deterministic.\n\n`;
   }
   out+=`## Flags for investigation (${summary.flags.length})\n\n`+
     (summary.flags.length?summary.flags.map(f=>`- **${f.type}**: ${f.map??"setup"}, ${f.config.profile}/${f.config.loadout}, seed ${f.config.seed}${f.reason?": "+f.reason:""}`).join("\n"):"No flagged cases in this sample.")+
