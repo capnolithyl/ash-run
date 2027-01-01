@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test.setTimeout(60_000);
+// Two genuine cold boots can occur in persistence tests on software-rendered CI.
+test.setTimeout(90_000);
 
 async function gotoTitle(page) {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 60_000 });
 }
 
 async function skipTutorialPromptIfShown(page) {
@@ -635,7 +636,7 @@ test("lesson completion unlocks, persists, and leaves Lesson 1 replayable", asyn
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="basic-orders"]')).toHaveText("Replay");
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="combat-roles-terrain"]')).toBeEnabled();
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 60_000 });
   await page.locator('[data-action="open-tutorial"]').click();
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="basic-orders"]')).toHaveText("Replay");
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="combat-roles-terrain"]')).toBeEnabled();
@@ -650,7 +651,7 @@ test("fresh-profile New Run choice persists after reload", async ({ page }) => {
   await page.locator('[data-action="resolve-tutorial-prompt"][data-tutorial-choice="skip"]').click();
   await expect(page.locator('[data-screen-id="commander-select"]')).toBeVisible();
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 60_000 });
   await page.locator('[data-action="open-new-run"]').click();
   await expect(page.locator(".tutorial-new-run-prompt")).toHaveCount(0);
   await expect(page.locator('[data-screen-id="commander-select"]')).toBeVisible();

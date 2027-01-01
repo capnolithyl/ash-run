@@ -2259,13 +2259,13 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/scenes/BattleScene.js",
     "kind": "script",
-    "byteSize": 2768,
+    "byteSize": 2955,
     "environment": "development"
   },
   {
     "url": "./src/game/phaser/scenes/battleScene/cameraControls.js",
     "kind": "script",
-    "byteSize": 17486,
+    "byteSize": 18137,
     "environment": "development"
   },
   {
@@ -2727,7 +2727,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/styles/scenes/setup.css",
     "kind": "style",
-    "byteSize": 20956,
+    "byteSize": 21014,
     "environment": "development"
   },
   {
@@ -2972,4 +2972,4 @@ export const ASSET_PRELOAD_MANIFEST = [
   }
 ];
 
-export const ASSET_PRELOAD_TOTAL_BYTES = 109673656;
+export const ASSET_PRELOAD_TOTAL_BYTES = 109674552;

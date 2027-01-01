@@ -56,6 +56,8 @@ export class BattleScene extends Phaser.Scene {
     this.buildingLayer = new BuildingLayer(this);
     this.unitLayer = new UnitLayer(this);
     this.fxLayer = new BattleFxLayer(this);
+    this.events.once("shutdown", () => this.clearCombatCutsceneCameraFocus({restore:false}));
+    this.events.once("destroy", () => this.clearCombatCutsceneCameraFocus({restore:false}));
 
     if (!this.controller) {
       return;
