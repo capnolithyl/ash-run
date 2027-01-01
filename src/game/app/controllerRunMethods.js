@@ -52,7 +52,7 @@ import {
 
 const ENEMY_TURN_MAX_STEPS = 100;
 const ENEMY_TURN_MAX_WALL_TIME_MS = 30000;
-export const TUTORIAL_ENEMY_ACTION_HOLD_MS = 650;
+const TUTORIAL_ENEMY_ACTION_HOLD_MS = 650;
 
 function getEligibleGearRosterUnits(runState, reward) {
   return (runState?.roster ?? []).filter((unit) => canUnitEquipRunUpgrade(unit, reward));

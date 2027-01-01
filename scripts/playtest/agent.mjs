@@ -141,7 +141,7 @@ function visibleMissionActions(state,unit) {
   }
   return null;
 }
-export function actionsAt(state,unit,profile) {
+function actionsAt(state,unit,profile) {
   const choices=[{kind:"wait",score:0}];
   const missionAction=visibleMissionActions(state,unit);
   if(missionAction) choices.push({kind:missionAction,score:10000});

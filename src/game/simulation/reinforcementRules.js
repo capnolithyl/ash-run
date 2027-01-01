@@ -339,7 +339,7 @@ export function resolveReinforcementTileCrossing(state, path) {
   });
 }
 
-export function resolveEnemyTurnStartReinforcements(state) {
+function resolveEnemyTurnStartReinforcements(state) {
   return resolveReinforcementTriggers(state, {
     type: "enemy-turn-start",
     allowImmediateEnemyActions: true

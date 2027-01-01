@@ -38,7 +38,7 @@ export const MAP_EDITOR_MIRROR_MODES = {
   DIAGONAL: "diagonal"
 };
 
-export const MAP_BUNDLE_FORMAT = "ash-run-map-bundle-v1";
+const MAP_BUNDLE_FORMAT = "ash-run-map-bundle-v1";
 
 const LAND_BLOCKED_TERRAIN = new Set([TERRAIN_KEYS.WATER, TERRAIN_KEYS.RIDGE]);
 const BUILDING_OWNERS = new Set([TURN_SIDES.PLAYER, TURN_SIDES.ENEMY, "neutral"]);
@@ -49,7 +49,7 @@ const MIN_DIMENSION = 6;
 const MAX_DIMENSION = 32;
 const DEFAULT_THEME = "ash";
 const DEFAULT_UNIT_TYPE_ID = "grunt";
-export const MAP_EDITOR_DEFAULT_UNIT_LEVEL = 1;
+const MAP_EDITOR_DEFAULT_UNIT_LEVEL = 1;
 export const MAP_EDITOR_MAX_UNIT_LEVEL = 99;
 export const MAP_EDITOR_HISTORY_LIMIT = 60;
 

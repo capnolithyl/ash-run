@@ -139,7 +139,7 @@ export function getFocusSideForSelection(snapshot, selection) {
     : TURN_SIDES.PLAYER;
 }
 
-export function getCommanderPowerTitle(commander) {
+function getCommanderPowerTitle(commander) {
   return commander?.active?.name ?? "Commander Power";
 }
 

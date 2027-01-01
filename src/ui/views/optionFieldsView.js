@@ -10,7 +10,7 @@ import {
 } from "../../game/core/unitColors.js";
 import { getUnitSpriteColorAvailability } from "../../game/phaser/assets.js";
 
-export const OPTION_TAB_IDS = Object.freeze(["display", "audio", "gameplay"]);
+const OPTION_TAB_IDS = Object.freeze(["display", "audio", "gameplay"]);
 
 function normalizeOptionTab(value, tabIds, defaultTab = "display") {
   if (tabIds.includes(value)) {

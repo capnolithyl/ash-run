@@ -121,13 +121,11 @@ function resolveDisplayResolutionForBounds(resolutionId, bounds = {}) {
 }
 
 module.exports = {
-  DEFAULT_DISPLAY_MODE,
   DEFAULT_WINDOW_RESOLUTION,
   DISPLAY_MODES,
   DISPLAY_RESOLUTION_PRESETS,
   getClampedWindowBoundsForWorkArea,
   getClosestDisplayResolutionPreset,
-  getDisplayPresetAvailability,
   getDisplayResolutionPreset,
   normalizeDisplayOptions,
   resolveDisplayResolutionForBounds,

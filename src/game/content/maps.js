@@ -91,7 +91,7 @@ function getNormalizedRunStages(mapDefinition) {
   return [...unique].sort((left, right) => left - right);
 }
 
-export function isRunMapEligibleForStage(mapDefinition, stage) {
+function isRunMapEligibleForStage(mapDefinition, stage) {
   const normalizedStage = normalizeRunStage(stage);
   const runStages = getNormalizedRunStages(mapDefinition);
   const variantStage = normalizeRunStage(getMapDefinitionStage(mapDefinition));

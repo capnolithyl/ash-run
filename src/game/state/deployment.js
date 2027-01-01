@@ -186,7 +186,7 @@ export function findAvailableDeploymentPoint(mapDefinition, unit, origin, occupi
   return null;
 }
 
-export function findOpenDeploymentPoint(mapDefinition, unit, origin, occupiedTiles) {
+function findOpenDeploymentPoint(mapDefinition, unit, origin, occupiedTiles) {
   return findAvailableDeploymentPoint(mapDefinition, unit, origin, occupiedTiles) ?? origin;
 }
 
@@ -212,7 +212,7 @@ export function deployPersistentRoster(roster, owner, mapDefinition, spawnPoints
   });
 }
 
-export function placeFreshUnits(units, mapDefinition, spawnPoints) {
+function placeFreshUnits(units, mapDefinition, spawnPoints) {
   const occupiedTiles = new Set();
   const owner = units[0]?.owner ?? TURN_SIDES.ENEMY;
   const deploymentPoints = resolveDeploymentPoints(mapDefinition, owner, spawnPoints);

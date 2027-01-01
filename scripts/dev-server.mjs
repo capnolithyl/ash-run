@@ -15,11 +15,11 @@ if (!["development", "production"].includes(buildProfile)) {
   );
 }
 
-await generateAssetPreloadManifest({ root });
 await generateBuildingSpriteManifest({ root });
 await generateMapManifest({ root });
 await generateTerrainSpriteManifest({ root });
 await generateUnitSpriteSheetManifest({ root });
+await generateAssetPreloadManifest({ root });
 
 const server = await createServer({
   configFile: false,

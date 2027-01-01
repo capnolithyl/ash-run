@@ -61,7 +61,7 @@ const COMPILED_BUILD_PROFILE =
     ? __ASH_RUN_BUILD_PROFILE__
     : BUILD_PROFILES.DEVELOPMENT;
 
-export function normalizeBuildProfile(profile) {
+function normalizeBuildProfile(profile) {
   return profile === BUILD_PROFILES.PRODUCTION
     ? BUILD_PROFILES.PRODUCTION
     : BUILD_PROFILES.DEVELOPMENT;

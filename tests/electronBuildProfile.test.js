@@ -1,17 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import buildProfileModule from "../electron/buildProfile.cjs";
+import {
+  DEVELOPMENT_PROFILE,
+  getDistDirectoryName,
+  hasMapToolAccess,
+  readBuildProfileMetadata
+} from "../electron/buildProfile.cjs";
 import {
   BUILD_PROFILES,
   getBuildProfileConfig
 } from "../src/game/core/buildProfiles.js";
 
-const {
-  DEVELOPMENT_PROFILE,
-  getDistDirectoryName,
-  hasMapToolAccess,
-  readBuildProfileMetadata
-} = buildProfileModule;
 
 test("Electron development metadata matches the renderer policy", () => {
   assert.deepEqual(

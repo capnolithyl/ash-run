@@ -728,8 +728,11 @@ test("sandbox pause Debug tab preserves tools and loads an exact validated stage
   const familyOptions = await mapFamily.locator("option").allTextContents();
   expect(familyOptions.map((label) => label.trim())).toEqual([
     "Basin Bash",
+    "Blackwater Lock",
     "Cauldron",
-    "Mereopolis"
+    "Cinder Switchyard",
+    "Mereopolis",
+    "Signal Ridge"
   ]);
 
   const originalMapId = await page.evaluate(

@@ -102,7 +102,7 @@ function createEmptyPresentation(spentUnitIds = []) {
   };
 }
 
-export function getSpentUnitIds(state) {
+function getSpentUnitIds(state) {
   const activeSide = state.turn?.activeSide;
 
   if (!activeSide || (activeSide === TURN_SIDES.ENEMY && state.enemyTurn?.started !== true)) {

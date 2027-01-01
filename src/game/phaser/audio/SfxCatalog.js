@@ -232,14 +232,14 @@ export const WEAPON_SFX_CUE_BY_CLASS = Object.freeze({
   interceptor_cannons: C.WEAPON_INTERCEPTOR_CANNONS,
 });
 
-export const ATTACK_PROFILE_SFX_CUE_BY_TYPE = Object.freeze({
+const ATTACK_PROFILE_SFX_CUE_BY_TYPE = Object.freeze({
   primary: null,
   secondary: C.WEAPON_SECONDARY,
   "gear-aa": C.WEAPON_AA_GEAR,
   aa: C.WEAPON_AA_GEAR,
 });
 
-export const MOVEMENT_SFX_CUE_BY_FAMILY = Object.freeze({
+const MOVEMENT_SFX_CUE_BY_FAMILY = Object.freeze({
   infantry: C.MOVE_INFANTRY,
   vehicle: C.MOVE_WHEELED,
   wheeled: C.MOVE_WHEELED,
@@ -307,7 +307,7 @@ export function warnSfxOnce(identity, message, error = null, logger = console) {
   logger?.warn?.(`[audio] ${message}`, ...(error ? [error] : []));
 }
 
-export function getSfxAssetKey(cueId) {
+function getSfxAssetKey(cueId) {
   return getSfxCueDefinition(cueId)?.key ?? null;
 }
 
@@ -327,6 +327,6 @@ export function getServiceSfxCueId(source) {
   return SERVICE_SFX_CUE_BY_SOURCE[source] ?? C.SUPPORT_RESUPPLY;
 }
 
-export function getCommanderSfxCueId(commanderId) {
+function getCommanderSfxCueId(commanderId) {
   return COMMANDER_SFX_CUE_BY_ID[commanderId] ?? null;
 }

@@ -190,6 +190,8 @@ Add these secrets to the repository's `production` environment (or as repository
 - `FTP_PASSWORD` - that FTP account's password
 - `FTP_SERVER_DIR` - the dedicated subdomain document-root path, ending in `/`
 
+Use the actual Hostinger server hostname whose certificate matches the FTP endpoint (not the published site domain or an IP unless the certificate covers it). Keep strict FTPS certificate verification enabled. Production and development deployments require the correct credentials for their own FTP accounts.
+
 Use a dedicated FTP account or directory for the subdomain. The workflow intentionally rejects `/`, `.`, and `./` as `FTP_SERVER_DIR`, builds only the production profile into `dist/`, and syncs only `dist/` to that destination over explicit FTPS.
 
 ## Commands

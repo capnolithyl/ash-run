@@ -23,7 +23,7 @@ const ARMOR_ICON_FILE_NAMES = {
   air_fast: "light.png",
 };
 
-export function getBattleHudStatIconUrl(fileName) {
+function getBattleHudStatIconUrl(fileName) {
   return `./assets/img/icons/battle-hud/stats/${encodeURIComponent(fileName)}`;
 }
 
@@ -35,7 +35,7 @@ export function getBattleHudArmorIconUrl(fileName) {
   return `./assets/img/icons/battle-hud/armor/${encodeURIComponent(fileName)}`;
 }
 
-export function getBattleHudStatIconUrlForName(iconName) {
+function getBattleHudStatIconUrlForName(iconName) {
   const fileName = STAT_ICON_FILE_NAMES[iconName] ?? null;
   return fileName ? getBattleHudStatIconUrl(fileName) : "";
 }

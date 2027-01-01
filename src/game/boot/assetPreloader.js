@@ -1,4 +1,4 @@
-export const BOOT_FONT_DESCRIPTORS = [
+const BOOT_FONT_DESCRIPTORS = [
   "400 16px Oxanium",
   "500 16px Oxanium",
   "600 16px Oxanium",
@@ -106,7 +106,7 @@ export async function waitForBootFonts(options = {}) {
   return loadResults;
 }
 
-export function createDefaultAssetPreloadLoaders(options = {}) {
+function createDefaultAssetPreloadLoaders(options = {}) {
   return {
     audio: (asset) => preloadAudioAsset(asset, options),
     cursor: (asset) => preloadCursorAsset(asset, options),
@@ -118,7 +118,7 @@ export function createDefaultAssetPreloadLoaders(options = {}) {
   };
 }
 
-export function normalizePreloadAssetEntry(asset) {
+function normalizePreloadAssetEntry(asset) {
   if (!asset?.url || !asset?.kind) {
     return null;
   }
