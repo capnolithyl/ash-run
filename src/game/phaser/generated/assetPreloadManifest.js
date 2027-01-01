@@ -2805,7 +2805,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/appShell/render/battleScreen.js",
     "kind": "script",
-    "byteSize": 21750,
+    "byteSize": 22324,
     "environment": "development"
   },
   {
@@ -2972,4 +2972,4 @@ export const ASSET_PRELOAD_MANIFEST = [
   }
 ];
 
-export const ASSET_PRELOAD_TOTAL_BYTES = 109674552;
+export const ASSET_PRELOAD_TOTAL_BYTES = 109675126;

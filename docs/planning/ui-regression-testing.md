@@ -97,3 +97,11 @@ while the Phaser scene timer never began its zoom. Combat focus/restore now
 use browser wall-clock timing and frame interpolation, with cleanup on scene
 shutdown. The original move-then-fire timing, focus-zoom and camera-restoration
 assertions pass unchanged, with an extra stalled-clock regression unit test.
+
+### Follow-up: Windows runner stability
+
+The subsequent matrix (53165209213 and 53165210634) passed core, 1366×768 and 1440×900. The remaining failures were heterogeneous; Chromium explicitly reported `ERR_NO_BUFFER_SPACE` in a navigation. Split each viewport into two individually reported shards, using one worker per runner, to reduce accumulated browser/network resource pressure. Each viewport still runs all 55 cases (28 + 27), with the original scoped skips and no new retry or tolerance policy. Retain traces for failures.
+
+Both wide skirmish commander baselines differed identically (16,104 pixels) after the frame-layout fix. Inspected each Windows expected/actual/diff: the art fills the bounded portrait without overlapping the subtitle, with no other layout regression. Update only the two mismatching baselines. The geometry assertions remain active.
+
+Preserve mission drawer keyboard focus when battle HUD is replaced within the same session. Synchronize the gamepad test's press and release with rendered frames, wait for the real commander hover transition to settle, and measure tutorial camera stability from the actual Redo click.
