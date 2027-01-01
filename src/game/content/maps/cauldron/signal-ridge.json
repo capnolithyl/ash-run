@@ -1,0 +1,4198 @@
+{
+  "format": "ash-run-map-bundle-v1",
+  "id": "signal-ridge",
+  "name": "Signal Ridge",
+  "stages": [
+    {
+      "id": "signal-ridge-stage-1",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-1-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-1-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-1-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-1-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-1-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-1-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-1-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-1-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-1-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 1,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-1-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 1,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-1-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 1,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-1-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 1,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        1
+      ],
+      "stage": 1,
+      "variantStage": 1,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-2",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-2-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-2-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-2-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-2-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-2-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-2-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-2-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-2-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-2-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 2,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-2-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 1,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-2-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 1,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-2-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 1,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        2
+      ],
+      "stage": 2,
+      "variantStage": 2,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-3",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-3-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-3-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-3-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-3-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-3-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-3-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-3-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-3-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-3-enemy-bruiser-14-2",
+          "unitTypeId": "bruiser",
+          "owner": "enemy",
+          "level": 1,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-3-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 2,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-3-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 2,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-3-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 1,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-3-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 1,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "runner",
+              "level": 1,
+              "x": 17,
+              "y": 2
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        3
+      ],
+      "stage": 3,
+      "variantStage": 3,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-4",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-4-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-4-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-4-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-4-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-4-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-4-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-4-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-4-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-4-enemy-bruiser-14-2",
+          "unitTypeId": "bruiser",
+          "owner": "enemy",
+          "level": 1,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-4-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 2,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-4-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 2,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-4-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 2,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-4-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 2,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "runner",
+              "level": 2,
+              "x": 17,
+              "y": 2
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        4
+      ],
+      "stage": 4,
+      "variantStage": 4,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-5",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-5-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-5-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-5-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-5-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-5-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-5-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-5-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-5-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-5-enemy-bruiser-14-2",
+          "unitTypeId": "bruiser",
+          "owner": "enemy",
+          "level": 2,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-5-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 3,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-5-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 3,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-5-enemy-medic-16-5",
+          "unitTypeId": "medic",
+          "owner": "enemy",
+          "level": 2,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-5-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 2,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-5-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 2,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "runner",
+              "level": 2,
+              "x": 17,
+              "y": 2
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        5
+      ],
+      "stage": 5,
+      "variantStage": 5,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-6",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-6-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-6-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-6-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-6-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-6-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-6-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-6-enemy-bruiser-14-2",
+          "unitTypeId": "bruiser",
+          "owner": "enemy",
+          "level": 2,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-skyguard-11-3",
+          "unitTypeId": "skyguard",
+          "owner": "enemy",
+          "level": 2,
+          "x": 11,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 3,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 3,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-medic-16-5",
+          "unitTypeId": "medic",
+          "owner": "enemy",
+          "level": 2,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 3,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-6-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 3,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "runner",
+              "level": 3,
+              "x": 17,
+              "y": 2
+            },
+            {
+              "id": "pursuit-1",
+              "unitTypeId": "breaker",
+              "level": 3,
+              "x": 17,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        6
+      ],
+      "stage": 6,
+      "variantStage": 6,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-7",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-7-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-7-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-7-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-7-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-7-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-7-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-7-enemy-bruiser-14-2",
+          "unitTypeId": "bruiser",
+          "owner": "enemy",
+          "level": 3,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-skyguard-11-3",
+          "unitTypeId": "skyguard",
+          "owner": "enemy",
+          "level": 2,
+          "x": 11,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 4,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 4,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-medic-16-5",
+          "unitTypeId": "medic",
+          "owner": "enemy",
+          "level": 3,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 3,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-7-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 3,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "bruiser",
+              "level": 3,
+              "x": 17,
+              "y": 2
+            },
+            {
+              "id": "pursuit-1",
+              "unitTypeId": "breaker",
+              "level": 3,
+              "x": 17,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        7
+      ],
+      "stage": 7,
+      "variantStage": 7,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-8",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-8-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-8-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-8-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-8-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-8-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-8-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-8-enemy-juggernaut-14-2",
+          "unitTypeId": "juggernaut",
+          "owner": "enemy",
+          "level": 3,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-skyguard-11-3",
+          "unitTypeId": "skyguard",
+          "owner": "enemy",
+          "level": 3,
+          "x": 11,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 4,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 4,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-medic-16-5",
+          "unitTypeId": "medic",
+          "owner": "enemy",
+          "level": 3,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 4,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 4,
+          "x": 12,
+          "y": 8
+        },
+        {
+          "id": "signal-ridge-stage-8-enemy-siege-gun-14-8",
+          "unitTypeId": "siege-gun",
+          "owner": "enemy",
+          "level": 3,
+          "x": 14,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "bruiser",
+              "level": 4,
+              "x": 17,
+              "y": 2
+            },
+            {
+              "id": "pursuit-1",
+              "unitTypeId": "breaker",
+              "level": 4,
+              "x": 17,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        8
+      ],
+      "stage": 8,
+      "variantStage": 8,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-9",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-9-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-9-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-9-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-9-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-9-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-9-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-9-enemy-juggernaut-14-2",
+          "unitTypeId": "juggernaut",
+          "owner": "enemy",
+          "level": 4,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-skyguard-11-3",
+          "unitTypeId": "skyguard",
+          "owner": "enemy",
+          "level": 3,
+          "x": 11,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 5,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 5,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-gunship-17-4",
+          "unitTypeId": "gunship",
+          "owner": "enemy",
+          "level": 3,
+          "x": 17,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-medic-16-5",
+          "unitTypeId": "medic",
+          "owner": "enemy",
+          "level": 4,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 4,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 4,
+          "x": 12,
+          "y": 8
+        },
+        {
+          "id": "signal-ridge-stage-9-enemy-siege-gun-14-8",
+          "unitTypeId": "siege-gun",
+          "owner": "enemy",
+          "level": 3,
+          "x": 14,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "bruiser",
+              "level": 4,
+              "x": 17,
+              "y": 2
+            },
+            {
+              "id": "pursuit-1",
+              "unitTypeId": "breaker",
+              "level": 4,
+              "x": 17,
+              "y": 6
+            },
+            {
+              "id": "pursuit-2",
+              "unitTypeId": "gunship",
+              "level": 4,
+              "x": 9,
+              "y": 9
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        9
+      ],
+      "stage": 9,
+      "variantStage": 9,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "signal-ridge-stage-10",
+      "name": "Signal Ridge",
+      "theme": "dusk",
+      "width": 18,
+      "height": 12,
+      "tiles": [
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "road",
+          "plain",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "mountain",
+          "mountain",
+          "mountain",
+          "forest",
+          "road",
+          "forest",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain",
+          "ridge",
+          "ridge",
+          "ridge",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "plain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "plain",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "plain",
+          "plain",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "mountain",
+          "mountain",
+          "mountain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain",
+          "plain"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ],
+        [
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "mountain",
+          "plain",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "forest",
+          "plain",
+          "forest",
+          "forest",
+          "forest"
+        ]
+      ],
+      "buildings": [
+        {
+          "id": "signal-ridge-stage-10-neutral-sector-12-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-command-16-3",
+          "type": "command",
+          "owner": "enemy",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-10-neutral-sector-4-3",
+          "type": "sector",
+          "owner": "neutral",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-10-player-command-1-5",
+          "type": "command",
+          "owner": "player",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-sector-15-5",
+          "type": "sector",
+          "owner": "enemy",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-10-player-sector-2-6",
+          "type": "sector",
+          "owner": "player",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-10-neutral-repair-station-10-7",
+          "type": "repair-station",
+          "owner": "neutral",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "id": "signal-ridge-stage-10-neutral-hospital-4-8",
+          "type": "hospital",
+          "owner": "neutral",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "units": [
+        {
+          "id": "signal-ridge-stage-10-enemy-juggernaut-14-2",
+          "unitTypeId": "juggernaut",
+          "owner": "enemy",
+          "level": 4,
+          "x": 14,
+          "y": 2
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-skyguard-11-3",
+          "unitTypeId": "skyguard",
+          "owner": "enemy",
+          "level": 4,
+          "x": 11,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-grunt-12-3",
+          "unitTypeId": "grunt",
+          "owner": "enemy",
+          "level": 5,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-runner-14-4",
+          "unitTypeId": "runner",
+          "owner": "enemy",
+          "level": 5,
+          "x": 14,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-payload-17-4",
+          "unitTypeId": "payload",
+          "owner": "enemy",
+          "level": 3,
+          "x": 17,
+          "y": 4
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-medic-16-5",
+          "unitTypeId": "medic",
+          "owner": "enemy",
+          "level": 4,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-breaker-15-6",
+          "unitTypeId": "breaker",
+          "owner": "enemy",
+          "level": 5,
+          "x": 15,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-mechanic-16-6",
+          "unitTypeId": "mechanic",
+          "owner": "enemy",
+          "level": 3,
+          "x": 16,
+          "y": 6
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-longshot-12-8",
+          "unitTypeId": "longshot",
+          "owner": "enemy",
+          "level": 5,
+          "x": 12,
+          "y": 8
+        },
+        {
+          "id": "signal-ridge-stage-10-enemy-siege-gun-14-8",
+          "unitTypeId": "siege-gun",
+          "owner": "enemy",
+          "level": 4,
+          "x": 14,
+          "y": 8
+        }
+      ],
+      "reinforcements": [
+        {
+          "id": "pursuit",
+          "name": "Extraction pursuit",
+          "maxActivations": 1,
+          "trigger": {
+            "type": "rescue-picked-up"
+          },
+          "units": [
+            {
+              "id": "pursuit-0",
+              "unitTypeId": "bruiser",
+              "level": 5,
+              "x": 17,
+              "y": 2
+            },
+            {
+              "id": "pursuit-1",
+              "unitTypeId": "breaker",
+              "level": 5,
+              "x": 17,
+              "y": 6
+            },
+            {
+              "id": "pursuit-2",
+              "unitTypeId": "gunship",
+              "level": 5,
+              "x": 9,
+              "y": 9
+            }
+          ]
+        }
+      ],
+      "goal": {
+        "type": "rescue",
+        "target": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "runStages": [
+        10
+      ],
+      "stage": 10,
+      "variantStage": 10,
+      "playerSpawns": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}
