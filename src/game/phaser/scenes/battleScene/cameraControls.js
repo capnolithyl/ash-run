@@ -420,36 +420,48 @@ export const battleSceneCameraMethods = {
       return;
     }
 
-    const tweenState = {
+    const from = {
       zoom: camera.zoom,
       scrollX: camera.scrollX,
       scrollY: camera.scrollY
     };
+    const startedAt = performance.now();
+    let frame = null;
+    let stopped = false;
 
+    // The DOM duel timeline uses wall time. A slow, suspended or stalled
+    // Phaser scene clock must not keep the focus tween at the initial zoom.
+    // Sample the same elapsed time on each browser frame, catching up after
+    // a slow frame rather than extending the focus phase.
     this.cameraTargetZoom = cameraState.targetZoom ?? cameraState.zoom;
-    this.combatCutsceneCameraTween = this.tweens.add({
-      targets: tweenState,
-      zoom: cameraState.zoom,
-      scrollX: cameraState.scrollX,
-      scrollY: cameraState.scrollY,
-      duration: effectiveDuration,
-      ease: "Sine.easeInOut",
-      onUpdate: () => {
-        camera.setZoom(tweenState.zoom);
-        camera.setScroll(tweenState.scrollX, tweenState.scrollY);
-        this.clampBattlefieldCamera();
-      },
-      onComplete: () => {
+    this.combatCutsceneCameraTween = {
+      stop() {
+        stopped = true;
+        if (frame !== null) cancelAnimationFrame(frame);
+      }
+    };
+    const tick = (now) => {
+      if (stopped) return;
+      const progress = clamp((now - startedAt) / effectiveDuration, 0, 1);
+      const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+      const lerp = (a, b) => a + (b - a) * eased;
+      camera.setZoom(lerp(from.zoom, cameraState.zoom));
+      camera.setScroll(lerp(from.scrollX, cameraState.scrollX), lerp(from.scrollY, cameraState.scrollY));
+      this.clampBattlefieldCamera();
+      if (progress >= 1) {
         this.applyBattlefieldCameraState(cameraState);
         this.combatCutsceneCameraTween = null;
         onComplete?.();
+      } else {
+        frame = requestAnimationFrame(tick);
       }
-    });
+    };
+    frame = requestAnimationFrame(tick);
   },
 
   clearCombatCutsceneCameraTimers() {
     for (const timer of this.combatCutsceneCameraTimers ?? []) {
-      timer.remove(false);
+      clearTimeout(timer);
     }
 
     this.combatCutsceneCameraTimers = [];
@@ -499,14 +511,14 @@ export const battleSceneCameraMethods = {
     this.combatCutsceneCamera = focusState;
 
     const scheduleAt = (targetMs, callback) => {
-      const delay = Math.max(0, targetMs - timeline.elapsedMs);
+      const delay = Math.max(0, targetMs - getBattleCombatCutsceneState(cutscene).elapsedMs);
 
       if (delay <= 0) {
         callback();
         return;
       }
 
-      const timer = this.time.delayedCall(delay, () => {
+      const timer = setTimeout(() => {
         this.combatCutsceneCameraTimers = (this.combatCutsceneCameraTimers ?? []).filter(
           (activeTimer) => activeTimer !== timer
         );
@@ -516,7 +528,7 @@ export const battleSceneCameraMethods = {
         }
 
         callback();
-      });
+      }, delay);
 
       this.combatCutsceneCameraTimers ??= [];
       this.combatCutsceneCameraTimers.push(timer);

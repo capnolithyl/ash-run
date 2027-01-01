@@ -675,7 +675,8 @@
 .commander-card__art {
   position: relative;
   display: grid;
-  aspect-ratio: 1023 / 1537;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
   min-height: 0;
   padding: 0.18rem;
   border-radius: 0.95rem;
@@ -707,8 +708,10 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center top;
   -webkit-user-drag: none;
   filter: drop-shadow(0 0.8rem 1.4rem rgba(0, 0, 0, 0.26));
   transition:

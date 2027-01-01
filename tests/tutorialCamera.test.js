@@ -90,3 +90,23 @@ test("tutorial camera focuses a genuinely off-screen cue once across step change
 
   assert.equal(panCalls.length, 1);
 });
+
+test("combat focus and restore advance on wall time even when the Phaser clock is stalled", async () => {
+  const m=battleSceneCameraMethods;
+  const events=[];
+  const scene={
+    combatCutsceneCamera:null,combatCutsceneCameraTimers:[],
+    time:{delayedCall(){throw Error("stalled scene clock must not schedule the DOM-synchronized duel")}},
+    clearCombatCutsceneCameraFocus:m.clearCombatCutsceneCameraFocus,
+    clearCombatCutsceneCameraTimers:m.clearCombatCutsceneCameraTimers,
+    captureBattlefieldCameraState:()=>({zoom:1,scrollX:0,scrollY:0,targetZoom:1}),
+    startCombatCutsceneCameraFocus(){events.push("focus")},
+    restoreCombatCutsceneCameraFocus(){events.push("restore");this.clearCombatCutsceneCameraTimers()},
+  };
+  const cutscene={id:"test",startedAt:Date.now(),focusStartMs:15,revealStartMs:20,durationMs:55,closeMs:15,steps:[],
+    playerUnit:{currentHp:100},enemyUnit:{currentHp:100}};
+  m.scheduleCombatCutsceneCameraFocus.call(scene,{}, {},cutscene);
+  await new Promise(resolve=>setTimeout(resolve,80));
+  assert.deepEqual(events,["focus","restore"]);
+  assert.equal(scene.combatCutsceneCameraTimers.length,0);
+});

@@ -80,3 +80,20 @@ following scene. The title backdrop is loaded/decoded before screenshot
 comparison. The six Windows title baselines were refreshed from the actual
 CI artifacts for run 53158834492 after reviewing the intended CSS splash
 backdrop versus the obsolete black background; no screenshot tolerance changed.
+
+Follow-up from Windows CI run 53161771808: the title baselines now pass.
+Reviewed the newly visible screenshot differences rather than accepting all
+failures. The new run maps, ten-stage editor selectors and expanded upgrade
+catalog explain the 12 refreshed skirmish-map/map-editor/progression snapshots.
+The commander artwork overlapping its subtitle was a real layout regression;
+the art now stays in its allocated grid row and the original commander baselines
+remain authoritative. Playwright uses the same Detroit timezone as those
+baselines for fixture save timestamps. An added geometry check rejects artwork
+overlapping subtitles. Cold boot readiness is bounded at 60 seconds per load
+with 90-second test budgets for workflows that reload on software-rendered CI.
+
+The combat focus timeout was also reproduced locally: the UI timeline advanced
+while the Phaser scene timer never began its zoom. Combat focus/restore now
+use browser wall-clock timing and frame interpolation, with cleanup on scene
+shutdown. The original move-then-fire timing, focus-zoom and camera-restoration
+assertions pass unchanged, with an extra stalled-clock regression unit test.

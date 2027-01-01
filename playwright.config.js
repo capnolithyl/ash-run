@@ -15,6 +15,7 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL,
+    timezoneId: "America/Detroit",
     trace: "on-first-retry"
   },
   webServer: {
