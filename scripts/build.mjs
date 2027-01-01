@@ -51,11 +51,12 @@ const assetCacheToken = encodeURIComponent(sourceRevision || releaseVersion);
  */
 await fs.rm(distRoot, { recursive: true, force: true });
 await fs.mkdir(assetsRoot, { recursive: true });
-await generateAssetPreloadManifest({ root });
 await generateBuildingSpriteManifest({ root });
 await generateMapManifest({ root });
 await generateTerrainSpriteManifest({ root });
 await generateUnitSpriteSheetManifest({ root });
+// Measure the final generated files, not their prior checkout byte counts.
+await generateAssetPreloadManifest({ root });
 
 await build({
   entryPoints: [path.resolve(root, "src/main.js")],

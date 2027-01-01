@@ -850,15 +850,25 @@ test("planning is seed-neutral and enemy units are activated at most once", () =
   assert.equal(ENEMY_TURN_PLANNER_PENDING_UNIT_CAP, 4);
 });
 
-test("the bounded planner handles the authored 12-enemy Cauldron map", () => {
+test("the bounded planner handles a 12-enemy Cauldron stress fixture", () => {
   const state = createSkirmishBattleState({
-    mapId: "cauldron-stage-1",
+    mapId: "cauldron-stage-10",
     playerCommanderId: "viper",
     enemyCommanderId: "rook",
     startingFunds: 1200,
     fundsPerBuilding: 100
   });
-  const player = createPlacedUnit("grunt", TURN_SIDES.PLAYER, 7, 10);
+  const player = createPlacedUnit("grunt", TURN_SIDES.PLAYER, 7, 8);
+
+  // Cauldron now has stage-specific openers. Explicitly fill the stress
+  // fixture to 12 instead of assuming the first-stage map has 12 enemies.
+  const extraPositions = [[2, 1], [12, 1], [2, 10], [12, 10]];
+  for (const [x, y] of extraPositions) {
+    if (state.enemy.units.length >= 12) break;
+    if (!state.enemy.units.some((unit) => unit.x === x && unit.y === y)) {
+      state.enemy.units.push(createPlacedUnit("grunt", TURN_SIDES.ENEMY, x, y));
+    }
+  }
 
   player.stats.attack = 0;
   state.player.units = [player];

@@ -6,7 +6,7 @@ export const UNIT_COLOR_IDS = [...GENERATED_UNIT_COLOR_IDS];
 export const DEFAULT_PLAYER_COLOR = "purple";
 export const DEFAULT_ENEMY_COLOR = "blue";
 
-export const UNIT_COLOR_DEFINITIONS = {
+const UNIT_COLOR_DEFINITIONS = {
   purple: {
     id: "purple",
     label: "Purple",
@@ -39,7 +39,7 @@ export const UNIT_COLOR_DEFINITIONS = {
   }
 };
 
-export function isUnitColorId(value) {
+function isUnitColorId(value) {
   return UNIT_COLOR_IDS.includes(value);
 }
 

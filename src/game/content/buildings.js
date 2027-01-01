@@ -5,7 +5,7 @@ import {
   UNIT_TAGS,
 } from "../core/constants.js";
 
-export const BUILDING_SERVICE_PROFILES = {
+const BUILDING_SERVICE_PROFILES = {
   [BUILDING_KEYS.COMMAND]: {
     hpRatio: 0.25,
     ammoRatio: 0.5,

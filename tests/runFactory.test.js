@@ -281,13 +281,28 @@ test("authored run unit levels roll stats from the run seed", () => {
 });
 
 test("run battle scaling keeps funds and neutral map-control pressure without generated openers", () => {
-  const firstMap = createBattleStateForRun(createRunState({ mapIndex: 0 }));
-  const fourthMap = createBattleStateForRun(createRunState({ mapIndex: 3 }));
+  // Compare the same authored geometry with capturable neutral buildings.
+  // Survival/defend maps are allowed to have no neutral buildings.
+  replaceCustomMaps([{
+    id: "scaling-fixture", name: "Scaling Fixture", theme: "ash", width: 8, height: 8,
+    buildings: [
+      { id: "player-hq", type: BUILDING_KEYS.COMMAND, owner: TURN_SIDES.PLAYER, x: 1, y: 1 },
+      { id: "enemy-hq", type: BUILDING_KEYS.COMMAND, owner: TURN_SIDES.ENEMY, x: 6, y: 6 },
+      { id: "neutral-left", type: BUILDING_KEYS.SECTOR, owner: "neutral", x: 2, y: 4 },
+      { id: "neutral-right", type: BUILDING_KEYS.SECTOR, owner: "neutral", x: 5, y: 4 }
+    ],
+    units: [{ id: "authored-enemy", unitTypeId: "grunt", owner: TURN_SIDES.ENEMY, x: 6, y: 5 }]
+  }]);
+  const mapSequence = ["scaling-fixture-run"];
+  const firstMap = createBattleStateForRun(createRunState({ mapIndex: 0, mapSequence }));
+  const fourthMap = createBattleStateForRun(createRunState({ mapIndex: 3, mapSequence }));
   const firstEnemyBuildings = firstMap.map.buildings.filter((building) => building.owner === TURN_SIDES.ENEMY);
   const fourthEnemyBuildings = fourthMap.map.buildings.filter((building) => building.owner === TURN_SIDES.ENEMY);
 
   assert.ok(fourthMap.enemy.funds > firstMap.enemy.funds);
-  assert.ok(fourthEnemyBuildings.length > firstEnemyBuildings.length);
+  assert.equal(fourthEnemyBuildings.length, firstEnemyBuildings.length + 1);
+  assert.deepEqual(firstMap.enemy.units.map(u => u.id), ["authored-enemy"]);
+  assert.deepEqual(fourthMap.enemy.units.map(u => u.id), ["authored-enemy"]);
   assert.ok(fourthMap.log.includes("Enemy pressure increased to tier 4."));
 });
 
@@ -310,15 +325,24 @@ test("skirmish battle creation assigns deterministic enemy AI archetypes for the
   assert.equal(firstBattle.enemy.aiArchetype, secondBattle.enemy.aiArchetype);
 });
 
+function registerSpawnlessFixture() {
+  replaceCustomMaps([{
+    id: "spawnless-fixture", name: "Spawnless Fixture", theme: "ash", width: 8, height: 8,
+    buildings: [{ id: "home", type: BUILDING_KEYS.COMMAND, owner: TURN_SIDES.PLAYER, x: 1, y: 1 }],
+    units: [], playerSpawns: [], enemySpawns: []
+  }]);
+}
 test("skirmish battle creation no longer injects commander starter squads on spawnless maps", () => {
+  registerSpawnlessFixture();
   const battleState = createSkirmishBattleState({
-    mapId: "spann-island",
+    mapId: "spawnless-fixture",
     playerCommanderId: "rook",
     enemyCommanderId: "atlas",
     startingFunds: 1200,
     fundsPerBuilding: 100
   });
 
+  assert.equal(battleState.map.id, "spawnless-fixture");
   assert.equal(battleState.player.units.length, 0);
   assert.equal(battleState.enemy.units.length, 0);
 });
@@ -358,11 +382,13 @@ test("skirmish battle creation preserves authored units and owned production bui
 });
 
 test("run battle creation can deploy bought squads on maps without authored spawn points", () => {
+  registerSpawnlessFixture();
   const battleState = createBattleStateForRun(createRunState({
-    mapSequence: ["spann-island-run"]
+    mapSequence: ["spawnless-fixture-run"]
   }));
 
-  assert.ok(battleState.player.units.length > 0);
+  assert.equal(battleState.map.id, "spawnless-fixture-run");
+  assert.equal(battleState.player.units.length, createRunState().roster.length);
   assert.equal(battleState.enemy.units.length, 0);
   assert.equal(uniquePositionCount(battleState.player.units), battleState.player.units.length);
 });

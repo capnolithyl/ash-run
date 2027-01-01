@@ -8,7 +8,6 @@ import {
   RUN_UPGRADE_RARITIES,
   RUN_UPGRADE_RARITY_ASSETS,
   RUN_UPGRADE_RARITY_LABELS,
-  RUN_UPGRADE_RARITY_ORDER,
   RUN_UPGRADE_SCHEDULE
 } from "./runUpgradeConstants.js";
 
@@ -18,7 +17,6 @@ export {
   RUN_UPGRADE_RARITIES,
   RUN_UPGRADE_RARITY_ASSETS,
   RUN_UPGRADE_RARITY_LABELS,
-  RUN_UPGRADE_RARITY_ORDER
 };
 
 export const RUN_CARD_TYPES = {
@@ -52,11 +50,11 @@ export function isGearUpgrade(upgrade) {
   return (typeof upgrade === "string" ? getRunUpgradeById(upgrade) : upgrade)?.type === RUN_CARD_TYPES.GEAR;
 }
 
-export function isUnitReward(reward) {
+function isUnitReward(reward) {
   return reward?.type === RUN_CARD_TYPES.UNIT;
 }
 
-export function isHiddenRunUpgrade(upgrade) {
+function isHiddenRunUpgrade(upgrade) {
   return Boolean((typeof upgrade === "string" ? getRunUpgradeById(upgrade) : upgrade)?.hidden);
 }
 
@@ -100,7 +98,7 @@ export function getRarityWeightsForStage(stage = 1) {
   };
 }
 
-export function getOwnedRunCardIds(runStateOrIds = null) {
+function getOwnedRunCardIds(runStateOrIds = null) {
   if (Array.isArray(runStateOrIds)) {
     return uniqueIds(runStateOrIds);
   }
@@ -119,11 +117,11 @@ export function normalizeOwnedRunCardIds(runStateOrIds = null) {
   return getOwnedRunCardIds(runStateOrIds).filter((id) => Boolean(getRunUpgradeById(id)));
 }
 
-export function getEquippedRunGearIdsFromUnits(units = []) {
+function getEquippedRunGearIdsFromUnits(units = []) {
   return uniqueIds(units.map((unit) => unit?.gear?.slot).filter(Boolean));
 }
 
-export function getEffectiveRunUpgrades(upgradeIds = []) {
+function getEffectiveRunUpgrades(upgradeIds = []) {
   const selected = new Map();
 
   for (const id of uniqueIds(upgradeIds)) {
@@ -148,7 +146,7 @@ export function getEffectiveRunUpgradeIds(upgradeIds = []) {
   return getEffectiveRunUpgrades(upgradeIds).map((upgrade) => upgrade.id);
 }
 
-export function getBattleRunCardIds(state) {
+function getBattleRunCardIds(state) {
   return normalizeOwnedRunCardIds(state?.runCards?.ownedCardIds ?? state?.runCards ?? []);
 }
 

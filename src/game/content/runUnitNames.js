@@ -42,6 +42,8 @@ export const RUN_UNIT_NAME_POOLS = Object.freeze({
     "Remy",
     "Shay",
     "Vale",
+    "Ronan",
+    "Sera",
   ]),
   breaker: Object.freeze([
     "Brick",
@@ -83,6 +85,7 @@ export const RUN_UNIT_NAME_POOLS = Object.freeze({
     "Maul",
     "Rasp",
     "Tremor",
+    "Bulwark",
   ]),
   longshot: Object.freeze([
     "Aster",
@@ -124,6 +127,7 @@ export const RUN_UNIT_NAME_POOLS = Object.freeze({
     "Ranger",
     "Still",
     "Watchman",
+    "Sparrow",
   ]),
   medic: Object.freeze([
     "Ada",
@@ -501,6 +505,7 @@ export const RUN_UNIT_NAME_POOLS = Object.freeze({
     "Trailblazer",
     "Uplift",
     "Westward",
+    "Far Horizon",
   ]),
   interceptor: Object.freeze([
     "Ace",
@@ -542,6 +547,7 @@ export const RUN_UNIT_NAME_POOLS = Object.freeze({
     "Voodoo",
     "Warhawk",
     "Zero",
+    "Vortex",
   ]),
 });
 

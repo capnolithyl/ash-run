@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { UI_HARNESS_SCENES } from "../../src/dev/uiHarnessFixtures.js";
 
-test.describe.configure({ mode: "serial" });
+// Each scene gets a fresh page. Keep testing independent scenes after a failure.
 
 const CRITICAL_SELECTORS_BY_SCENE = {
   "commander-select": [
@@ -145,6 +145,26 @@ for (const scene of UI_HARNESS_SCENES) {
   test(`${scene.id} matches the visual baseline`, async ({ page }) => {
     await page.goto(`/ui-harness.html?scene=${scene.id}&embed=1`);
     await expect(page.locator(scene.locator)).toBeVisible();
+    if (scene.id === "title") {
+      const title=page.locator(".screen--title");
+      await expect(title).toHaveCSS("background-image", /splash-background\.png/);
+      await title.evaluate(async el=>{
+        const url=getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+        const image=new Image();
+        image.src=url;
+        await image.decode();
+      });
+    }
+    if (["commander-select", "skirmish-commanders"].includes(scene.id)) {
+      const overlaps=await page.locator(".commander-card").evaluateAll(cards=>cards.flatMap(card=>{
+        const art=card.querySelector(".commander-card__art");
+        const subtitle=card.querySelector(".commander-card__subtitle");
+        if(!art||!subtitle)return [];
+        const a=art.getBoundingClientRect(),b=subtitle.getBoundingClientRect();
+        return a.height>0&&a.bottom>b.top+1?[card.dataset.commanderId]:[];
+      }));
+      expect(overlaps,"commander art must not cover the card subtitle").toEqual([]);
+    }
     await expectNoDocumentOverflow(page);
     await expectCriticalControlsInViewport(page, scene.id);
     await expectNoUnexpectedTextOverflow(page);

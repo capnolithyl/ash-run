@@ -2001,13 +2001,13 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/app/controllerRunMethods.js",
     "kind": "script",
-    "byteSize": 30226,
+    "byteSize": 30219,
     "environment": "development"
   },
   {
     "url": "./src/game/app/controllerShared.js",
     "kind": "script",
-    "byteSize": 4267,
+    "byteSize": 4260,
     "environment": "development"
   },
   {
@@ -2025,13 +2025,19 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/boot/assetPreloader.js",
     "kind": "script",
-    "byteSize": 11138,
+    "byteSize": 11392,
+    "environment": "development"
+  },
+  {
+    "url": "./src/game/boot/wallClockSplash.js",
+    "kind": "script",
+    "byteSize": 1413,
     "environment": "development"
   },
   {
     "url": "./src/game/content/buildings.js",
     "kind": "script",
-    "byteSize": 4472,
+    "byteSize": 4465,
     "environment": "development"
   },
   {
@@ -2055,7 +2061,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/content/mapEditor.js",
     "kind": "script",
-    "byteSize": 34170,
+    "byteSize": 34156,
     "environment": "development"
   },
   {
@@ -2073,13 +2079,13 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/content/maps.generated.js",
     "kind": "script",
-    "byteSize": 374694,
+    "byteSize": 552479,
     "environment": "development"
   },
   {
     "url": "./src/game/content/maps.js",
     "kind": "script",
-    "byteSize": 8260,
+    "byteSize": 8253,
     "environment": "development"
   },
   {
@@ -2091,19 +2097,19 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/content/runUnitNames.js",
     "kind": "script",
-    "byteSize": 10533,
+    "byteSize": 10621,
     "environment": "development"
   },
   {
     "url": "./src/game/content/runUpgradeConstants.js",
     "kind": "script",
-    "byteSize": 34944,
+    "byteSize": 34937,
     "environment": "development"
   },
   {
     "url": "./src/game/content/runUpgrades.js",
     "kind": "script",
-    "byteSize": 9223,
+    "byteSize": 9126,
     "environment": "development"
   },
   {
@@ -2151,7 +2157,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/core/buildProfiles.js",
     "kind": "script",
-    "byteSize": 2562,
+    "byteSize": 2555,
     "environment": "development"
   },
   {
@@ -2163,7 +2169,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/core/displayOptions.js",
     "kind": "script",
-    "byteSize": 4909,
+    "byteSize": 4895,
     "environment": "development"
   },
   {
@@ -2199,13 +2205,13 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/core/unitColors.js",
     "kind": "script",
-    "byteSize": 3153,
+    "byteSize": 3139,
     "environment": "development"
   },
   {
     "url": "./src/game/phaser/assets.js",
     "kind": "script",
-    "byteSize": 19474,
+    "byteSize": 19159,
     "environment": "development"
   },
   {
@@ -2223,7 +2229,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/audio/SfxCatalog.js",
     "kind": "script",
-    "byteSize": 17895,
+    "byteSize": 17867,
     "environment": "development"
   },
   {
@@ -2259,13 +2265,13 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/scenes/BattleScene.js",
     "kind": "script",
-    "byteSize": 2768,
+    "byteSize": 2955,
     "environment": "development"
   },
   {
     "url": "./src/game/phaser/scenes/battleScene/cameraControls.js",
     "kind": "script",
-    "byteSize": 17486,
+    "byteSize": 18137,
     "environment": "development"
   },
   {
@@ -2295,7 +2301,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/scenes/BootScene.js",
     "kind": "script",
-    "byteSize": 9709,
+    "byteSize": 10587,
     "environment": "development"
   },
   {
@@ -2313,7 +2319,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/view/battleAnimationEvents.js",
     "kind": "script",
-    "byteSize": 27652,
+    "byteSize": 27645,
     "environment": "development"
   },
   {
@@ -2343,7 +2349,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/view/grayscaleTexture.js",
     "kind": "script",
-    "byteSize": 2464,
+    "byteSize": 2457,
     "environment": "development"
   },
   {
@@ -2373,7 +2379,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/view/selectionPathAnimation.js",
     "kind": "script",
-    "byteSize": 4313,
+    "byteSize": 4285,
     "environment": "development"
   },
   {
@@ -2397,7 +2403,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/phaser/view/unitAnimationHelpers.js",
     "kind": "script",
-    "byteSize": 7717,
+    "byteSize": 7703,
     "environment": "development"
   },
   {
@@ -2427,7 +2433,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/simulation/battlePresentation.js",
     "kind": "script",
-    "byteSize": 34107,
+    "byteSize": 34100,
     "environment": "development"
   },
   {
@@ -2481,7 +2487,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/simulation/enemyAi.js",
     "kind": "script",
-    "byteSize": 868,
+    "byteSize": 616,
     "environment": "development"
   },
   {
@@ -2517,7 +2523,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/simulation/enemyAi/transportPlans.js",
     "kind": "script",
-    "byteSize": 5998,
+    "byteSize": 6533,
     "environment": "development"
   },
   {
@@ -2583,13 +2589,13 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/simulation/reinforcementRules.js",
     "kind": "script",
-    "byteSize": 10152,
+    "byteSize": 10145,
     "environment": "development"
   },
   {
     "url": "./src/game/simulation/runCardEffects.js",
     "kind": "script",
-    "byteSize": 28038,
+    "byteSize": 28024,
     "environment": "development"
   },
   {
@@ -2619,7 +2625,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/simulation/unitFactory.js",
     "kind": "script",
-    "byteSize": 3534,
+    "byteSize": 3527,
     "environment": "development"
   },
   {
@@ -2631,7 +2637,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/game/state/deployment.js",
     "kind": "script",
-    "byteSize": 6386,
+    "byteSize": 6372,
     "environment": "development"
   },
   {
@@ -2655,13 +2661,19 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/main.js",
     "kind": "script",
-    "byteSize": 640,
+    "byteSize": 2087,
     "environment": "development"
   },
   {
     "url": "./src/styles/base/animations.css",
     "kind": "style",
     "byteSize": 10612,
+    "environment": "development"
+  },
+  {
+    "url": "./src/styles/base/app-version.css",
+    "kind": "style",
+    "byteSize": 549,
     "environment": "development"
   },
   {
@@ -2703,7 +2715,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/styles/main.css",
     "kind": "style",
-    "byteSize": 581,
+    "byteSize": 639,
     "environment": "development"
   },
   {
@@ -2721,7 +2733,13 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/styles/scenes/setup.css",
     "kind": "style",
-    "byteSize": 20956,
+    "byteSize": 21542,
+    "environment": "development"
+  },
+  {
+    "url": "./src/styles/scenes/title-backdrop.css",
+    "kind": "style",
+    "byteSize": 292,
     "environment": "development"
   },
   {
@@ -2757,7 +2775,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/appShell/commanderSliderMethods.js",
     "kind": "script",
-    "byteSize": 7983,
+    "byteSize": 8221,
     "environment": "development"
   },
   {
@@ -2775,7 +2793,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/appShell/inputMethods.js",
     "kind": "script",
-    "byteSize": 19819,
+    "byteSize": 20138,
     "environment": "development"
   },
   {
@@ -2793,7 +2811,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/appShell/render/battleScreen.js",
     "kind": "script",
-    "byteSize": 21750,
+    "byteSize": 22324,
     "environment": "development"
   },
   {
@@ -2841,7 +2859,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/shared/unitStatPresentation.js",
     "kind": "script",
-    "byteSize": 7217,
+    "byteSize": 7203,
     "environment": "development"
   },
   {
@@ -2871,7 +2889,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/views/battleHud/interactionPanels.js",
     "kind": "script",
-    "byteSize": 28490,
+    "byteSize": 28483,
     "environment": "development"
   },
   {
@@ -2913,7 +2931,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/views/optionFieldsView.js",
     "kind": "script",
-    "byteSize": 13538,
+    "byteSize": 13531,
     "environment": "development"
   },
   {
@@ -2960,4 +2978,4 @@ export const ASSET_PRELOAD_MANIFEST = [
   }
 ];
 
-export const ASSET_PRELOAD_TOTAL_BYTES = 109492994;
+export const ASSET_PRELOAD_TOTAL_BYTES = 109677939;

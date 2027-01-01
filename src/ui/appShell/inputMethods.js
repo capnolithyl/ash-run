@@ -35,6 +35,13 @@ export const appShellInputMethods = {
 
   handlePointerMove(event) {
     this.useMouseInputMode(event);
+    if (!event.pointerType || event.pointerType === "mouse") {
+      for (const track of this.root?.querySelectorAll?.(
+        ".commander-slider__track--hover-suppressed:not(.commander-slider__track--moving)"
+      ) ?? []) {
+        track.classList.remove("commander-slider__track--hover-suppressed");
+      }
+    }
 
     const swipeState = this.commanderSliderSwipeState;
 

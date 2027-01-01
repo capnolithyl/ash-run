@@ -25,7 +25,7 @@ export function applyLuminanceGrayscale(imageData) {
   return imageData;
 }
 
-export function copyTextureFrames(sourceTexture, targetTexture) {
+function copyTextureFrames(sourceTexture, targetTexture) {
   for (const frameName of sourceTexture.getFrameNames?.() ?? []) {
     const frame = sourceTexture.get(frameName);
 

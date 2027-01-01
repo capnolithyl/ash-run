@@ -21,7 +21,7 @@ export function getAnimationRangeFrameIndices(range = null, { reverse = false } 
   return reverse ? frames.reverse() : frames;
 }
 
-export function getAnimationFrameSequence(animationSpec, rangeName = "default", range = null) {
+function getAnimationFrameSequence(animationSpec, rangeName = "default", range = null) {
   const explicitSequence =
     animationSpec?.frameSequences?.[rangeName] ??
     animationSpec?.frameSequences?.default ??
@@ -34,7 +34,7 @@ export function getAnimationFrameSequence(animationSpec, rangeName = "default", 
   return getAnimationRangeFrameIndices(range ?? getAnimationRange(animationSpec, rangeName));
 }
 
-export function getAnimationPlaybackDurationMs(frameCount = 0, frameRate = 1) {
+function getAnimationPlaybackDurationMs(frameCount = 0, frameRate = 1) {
   if (frameCount <= 0) {
     return 0;
   }

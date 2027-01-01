@@ -61,7 +61,7 @@ export function createUnitFromType(unitTypeId, owner, level = 1) {
   };
 }
 
-export function scaleUnitToLevel(unit, targetLevel, seed = 0) {
+function scaleUnitToLevel(unit, targetLevel, seed = 0) {
   const normalizedTargetLevel = Math.max(1, Math.floor(Number(targetLevel) || 1));
   let scaledUnit = structuredClone(unit);
   let nextSeed = seed;

@@ -61,6 +61,7 @@ async function startConfiguredRun(controller) {
   controller.openNewRun();
   controller.openRunLoadout();
   controller.addRunLoadoutUnit('grunt');
+  controller.openRunLoadoutNamingReview();
   await controller.startNewRun();
   const state = controller.getState();
   assert.equal(state.screen, 'battle');
@@ -81,6 +82,12 @@ async function runFullClearScenario() {
       const reward = loopState.runState?.pendingRewardChoices?.[0];
       assert.ok(reward, 'reward state should expose at least one reward choice');
       await controller.selectRunReward(reward.id);
+      continue;
+    }
+
+    if (loopState.runStatus === 'reward-name-unit') {
+      await controller.confirmPendingRunUnitName();
+      assert.notEqual(controller.getState().runStatus, 'reward-name-unit');
       continue;
     }
 

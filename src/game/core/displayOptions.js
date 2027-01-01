@@ -19,7 +19,7 @@ export const DISPLAY_RESOLUTION_PRESETS = Object.freeze([
   { id: "2560x1440", width: 2560, height: 1440, label: "2560 x 1440" }
 ]);
 
-export const DEFAULT_DISPLAY_MODE = DISPLAY_MODES.FULLSCREEN;
+const DEFAULT_DISPLAY_MODE = DISPLAY_MODES.FULLSCREEN;
 export const DEFAULT_WINDOW_RESOLUTION = "1920x1080";
 export const DISPLAY_PREVIEW_TIMEOUT_SECONDS = 12;
 
@@ -27,7 +27,7 @@ const DISPLAY_RESOLUTION_PRESET_BY_ID = new Map(
   DISPLAY_RESOLUTION_PRESETS.map((preset) => [preset.id, preset])
 );
 
-export function isDisplayMode(value) {
+function isDisplayMode(value) {
   return Object.values(DISPLAY_MODES).includes(value);
 }
 

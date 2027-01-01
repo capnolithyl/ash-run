@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test.setTimeout(60_000);
+// Two genuine cold boots can occur in persistence tests on software-rendered CI.
+test.setTimeout(90_000);
 
 async function gotoTitle(page) {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 60_000 });
 }
 
 async function skipTutorialPromptIfShown(page) {
@@ -15,14 +16,20 @@ async function skipTutorialPromptIfShown(page) {
 }
 
 async function pressTestGamepadButton(page, buttonIndex) {
-  await page.evaluate((index) => {
+  // Synchronize with the game's animation-frame input poll, not a wall-clock
+  // pulse that can be missed entirely under software rendering.
+  await page.evaluate(async (index) => {
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
     window.__testGamepadButtons[index].pressed = true;
+    try {
+      await nextFrame();
+      await nextFrame();
+    } finally {
+      window.__testGamepadButtons[index].pressed = false;
+    }
+    await nextFrame();
+    await nextFrame();
   }, buttonIndex);
-  await page.waitForTimeout(180);
-  await page.evaluate((index) => {
-    window.__testGamepadButtons[index].pressed = false;
-  }, buttonIndex);
-  await page.waitForTimeout(80);
 }
 
 async function getTitleLayoutSnapshot(page) {
@@ -129,7 +136,8 @@ async function expectCommanderSelectHoverStable(page, selector, { overlayCommand
 
   const before = await getCommanderSelectGeometrySnapshot(page);
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(360);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000})
+    .toEqual(overlayCommanderId?[overlayCommanderId]:[]);
   const after = await getCommanderSelectGeometrySnapshot(page);
 
   const hoverState = await target.evaluate((element) => {
@@ -158,7 +166,7 @@ async function expectCommanderSelectHoverStable(page, selector, { overlayCommand
 
 async function expectCommanderSelectClickStable(page, selector) {
   await page.mouse.move(1, 1);
-  await page.waitForTimeout(220);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000}).toEqual([]);
 
   const before = await getCommanderSelectGeometrySnapshot(page);
   await page.locator(selector).click({ force: true });
@@ -233,7 +241,7 @@ test("commander select opens with cached art and stable layout", async ({ page }
     { overlayCommanderId: "atlas" },
   );
   await page.mouse.move(1, 1);
-  await page.waitForTimeout(220);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000}).toEqual([]);
   expect(await getVisibleCommanderDetailOverlays(page)).toEqual([]);
 
   const viperCard = page.locator(
@@ -242,10 +250,10 @@ test("commander select opens with cached art and stable layout", async ({ page }
   const viperBox = await viperCard.boundingBox();
   expect(viperBox).not.toBeNull();
   await page.mouse.move(viperBox.x + viperBox.width / 2, viperBox.y + viperBox.height / 2);
-  await page.waitForTimeout(60);
-  expect(await getVisibleCommanderDetailOverlays(page)).toEqual([]);
+  const overlayDelay = await viperCard.locator(".commander-card__hover-overlay").evaluate(el => getComputedStyle(el).transitionDelay);
+  expect(overlayDelay).toBe("0.12s");
   await page.mouse.move(1, 1);
-  await page.waitForTimeout(220);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000}).toEqual([]);
 
   await expectCommanderSelectHoverStable(page, '[data-action="commander-slider-next"]');
   await expectCommanderSelectHoverStable(page, '[data-action="open-run-loadout"]');
@@ -263,9 +271,12 @@ test("commander select opens with cached art and stable layout", async ({ page }
   await page.evaluate(() => {
     document.querySelector('[data-action="commander-slider-next"]')?.click();
   });
-  await page.waitForTimeout(120);
-
-  expect(await getVisibleCommanderDetailOverlays(page)).toEqual([]);
+  const track = page.locator('[data-role="commander-slider-track"]');
+  await expect(track).toHaveClass(/commander-slider__track--hover-suppressed/);
+  await expect(track).not.toHaveClass(/commander-slider__track--moving/);
+  await expect.poll(() => getVisibleCommanderDetailOverlays(page), { timeout: 3000 }).toEqual([]);
+  await page.mouse.move(1, 1);
+  await expect(track).not.toHaveClass(/commander-slider__track--hover-suppressed/);
 });
 
 test("new run flow reaches battle from the live app", async ({ page }) => {
@@ -369,6 +380,7 @@ test("mission details toggle, persist through battle renders, avoid controls, an
   }
 
   await page.evaluate(() => window.__ASH_RUN_DEV__.controller.emit());
+  await expect(toggle).toBeFocused();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toBeVisible();
 
@@ -529,22 +541,29 @@ test("highlighted tutorial commands keep the fitted battlefield camera stable", 
 
   await page.evaluate(() => {
     const scene = window.__ASH_RUN_DEV__.game.scene.getScene("BattleScene");
-    const startedAt = performance.now();
     const samples = [];
     window.__tutorialCameraSampling = { done: false, samples };
 
-    const sample = () => {
-      samples.push({ x: scene.cameras.main.scrollX, y: scene.cameras.main.scrollY });
-      if (performance.now() - startedAt < 500) {
-        requestAnimationFrame(sample);
-      } else {
-        window.__tutorialCameraSampling.done = true;
-      }
+    // Measure from the real click, even if actionability takes several frames.
+    const startSampling = (event) => {
+      if (!event.target.closest('[data-action="redo-move"]')) return;
+      document.removeEventListener("click", startSampling, true);
+      const startedAt = performance.now();
+      const sample = () => {
+        samples.push({ x: scene.cameras.main.scrollX, y: scene.cameras.main.scrollY });
+        if (performance.now() - startedAt < 500) {
+          requestAnimationFrame(sample);
+        } else {
+          window.__tutorialCameraSampling.done = true;
+        }
+      };
+      sample();
     };
-    requestAnimationFrame(sample);
+    document.addEventListener("click", startSampling, true);
   });
 
-  await page.locator('[data-action="redo-move"]').click({ force: true });
+  await page.locator('[data-action="redo-move"]').click();
+  await expect(page.locator('[data-action="redo-move"]')).toHaveCount(0);
   await page.waitForFunction(() => window.__tutorialCameraSampling?.done === true);
 
   const cameraMotion = await page.evaluate(() => {
@@ -634,7 +653,7 @@ test("lesson completion unlocks, persists, and leaves Lesson 1 replayable", asyn
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="basic-orders"]')).toHaveText("Replay");
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="combat-roles-terrain"]')).toBeEnabled();
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 60_000 });
   await page.locator('[data-action="open-tutorial"]').click();
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="basic-orders"]')).toHaveText("Replay");
   await expect(page.locator('[data-action="start-tutorial-lesson"][data-lesson-id="combat-roles-terrain"]')).toBeEnabled();
@@ -649,7 +668,7 @@ test("fresh-profile New Run choice persists after reload", async ({ page }) => {
   await page.locator('[data-action="resolve-tutorial-prompt"][data-tutorial-choice="skip"]').click();
   await expect(page.locator('[data-screen-id="commander-select"]')).toBeVisible();
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 60_000 });
   await page.locator('[data-action="open-new-run"]').click();
   await expect(page.locator(".tutorial-new-run-prompt")).toHaveCount(0);
   await expect(page.locator('[data-screen-id="commander-select"]')).toBeVisible();
@@ -728,8 +747,11 @@ test("sandbox pause Debug tab preserves tools and loads an exact validated stage
   const familyOptions = await mapFamily.locator("option").allTextContents();
   expect(familyOptions.map((label) => label.trim())).toEqual([
     "Basin Bash",
+    "Blackwater Lock",
     "Cauldron",
-    "Mereopolis"
+    "Cinder Switchyard",
+    "Mereopolis",
+    "Signal Ridge"
   ]);
 
   const originalMapId = await page.evaluate(

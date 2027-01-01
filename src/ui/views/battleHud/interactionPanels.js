@@ -357,7 +357,7 @@ export function renderRecruitPanel(battleSnapshot) {
   `;
 }
 
-export const DEBUG_TOOL_IDS = Object.freeze([
+const DEBUG_TOOL_IDS = Object.freeze([
   "battlefield",
   "spawn",
   "selected-unit",

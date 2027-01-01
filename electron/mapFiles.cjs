@@ -261,12 +261,8 @@ async function loadMapFileFromRoot(rootDirectory, relativePath, fsImpl = fs) {
 }
 
 module.exports = {
-  buildMapFileMetadata,
-  getBundledMapsRoot,
-  getPackagedMapsRoot,
   listLoadableMapFiles,
   loadMapFileFromRoot,
   normalizeMapRelativePath,
   resolvePreferredMapRoot,
-  toPortableRelativePath
 };

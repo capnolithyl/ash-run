@@ -1,4 +1,4 @@
-export const HOVERED_MOVEMENT_PATH_TRANSITION_MS = 190;
+const HOVERED_MOVEMENT_PATH_TRANSITION_MS = 190;
 const MOVEMENT_PATH_COMPLETE_EPSILON = 0.001;
 
 function clamp(value, minimum = 0, maximum = 1) {
@@ -9,7 +9,7 @@ function isFiniteTile(tile) {
   return Number.isFinite(tile?.x) && Number.isFinite(tile?.y);
 }
 
-export function normalizeMovementPath(path) {
+function normalizeMovementPath(path) {
   if (!Array.isArray(path) || path.length < 2 || !path.every(isFiniteTile)) {
     return [];
   }
@@ -26,7 +26,7 @@ export function getMovementPathKey(path) {
     .join("|");
 }
 
-export function getMovementPathSourceKey(path) {
+function getMovementPathSourceKey(path) {
   const normalizedPath = normalizeMovementPath(path);
   const source = normalizedPath[0];
 
@@ -37,7 +37,7 @@ export function getMovementPathAnimationDurationMs(reducedMotion = false) {
   return reducedMotion ? 0 : HOVERED_MOVEMENT_PATH_TRANSITION_MS;
 }
 
-export function canAnimateMovementPathChange({
+function canAnimateMovementPathChange({
   fromPath,
   toPath,
   fromContextKey,

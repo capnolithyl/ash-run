@@ -149,3 +149,5 @@ Acceptance regression: node --test tests/automatedPlaytesting.test.js checks
 normal purchase affordability, profiles, genuine AFK behavior, deterministic
 trace digest, active play and legal reward offers, and correct AFK flagging.
 The tool lives under scripts/; it has no production UI or bundle dependency.
+
+CI follow-up: the enemy transport boarding scorer now compares the passenger’s original position against the transport destination, preserving the existing cargo/drop-off behavior. Earlier pilot results predate that AI fix; rerun matched scenarios before comparing balance.

@@ -88,7 +88,7 @@ function getGainedExperience(previousUnit, nextUnit) {
 export const EXPERIENCE_SEGMENT_COMPLETE_MS = 440;
 export const EXPERIENCE_SEGMENT_GAIN_MS = 620;
 export const EXPERIENCE_LEVEL_CHAIN_DELAY_MS = 120;
-export const EXPERIENCE_REVEAL_DELAY_MS = 180;
+const EXPERIENCE_REVEAL_DELAY_MS = 180;
 export const EXPERIENCE_EXIT_DELAY_MS = 120;
 export const EXPERIENCE_EXIT_DURATION_MS = 280;
 export const COMMANDER_POWER_TARGET_STAGGER_MS = 85;

@@ -819,7 +819,7 @@ export function describeRunCardsForState(state) {
   };
 }
 
-export function getRunCardIdsForBattleState(runState, roster = []) {
+function getRunCardIdsForBattleState(runState, roster = []) {
   return getEffectiveRunUpgradeIds([
     ...(runState?.ownedRunCardIds ?? []),
     ...(runState?.selectedRewards ?? []).map((reward) => reward.id),
@@ -827,6 +827,6 @@ export function getRunCardIdsForBattleState(runState, roster = []) {
   ]);
 }
 
-export function canRunCardsAffectBattle(state) {
+function canRunCardsAffectBattle(state) {
   return (state?.runCards?.ownedCardIds?.length ?? 0) > 0;
 }

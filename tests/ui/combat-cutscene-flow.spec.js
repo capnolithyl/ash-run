@@ -1,8 +1,38 @@
 import { expect, test } from "@playwright/test";
 
+// Two genuine cold boots can occur in persistence tests on software-rendered CI.
+test.setTimeout(90_000);
+
 async function setupMoveThenFireBattle(page) {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 20_000 });
+  // Windows headless Chromium can lose its WebGL context while Phaser creates
+  // the initial framebuffer. Retry only that observed infrastructure error,
+  // before any gameplay assertions execute; all other failures remain errors.
+  let bootError = null;
+  const onBootError = (error) => { bootError ??= error; };
+  page.on("pageerror", onBootError);
+  const title = page.locator(".screen--title");
+  const waitForBoot = () => expect.poll(
+    async () => bootError ? "error" : (await title.isVisible() ? "ready" : "waiting"),
+    { timeout: 60_000 }
+  ).not.toBe("waiting");
+  try {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await waitForBoot();
+    if (bootError?.message === "Framebuffer status: Framebuffer Unsupported") {
+      test.info().annotations.push({
+        type: "ci-infrastructure-recovery",
+        description: "Headless WebGL framebuffer unsupported; reloaded once before gameplay."
+      });
+      console.warn("Headless WebGL framebuffer unsupported; reloading game once.");
+      bootError = null;
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await waitForBoot();
+    }
+    if (bootError) throw bootError;
+    await expect(title).toBeVisible();
+  } finally {
+    page.off("pageerror", onBootError);
+  }
 
   await page.evaluate(async () => {
     const controller = window.__ASH_RUN_DEV__?.controller;

@@ -15,7 +15,8 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL,
-    trace: "on-first-retry"
+    timezoneId: "America/Detroit",
+    trace: "retain-on-failure"
   },
   webServer: {
     command: "node scripts/dev-server.mjs",

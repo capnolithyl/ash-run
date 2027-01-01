@@ -144,7 +144,9 @@ test("zombified enemy units lash out at adjacent former allies", () => {
   const zombie = createPlacedUnit("grunt", TURN_SIDES.ENEMY, 2, 2, {
     statuses: [{ type: "zombified", permanent: true, negative: true }]
   });
-  const formerAlly = createPlacedUnit("runner", TURN_SIDES.ENEMY, 3, 2);
+  // A rifle is now allowed to deal zero damage against light armor. Use
+  // another infantry unit so this test measures same-side targeting, not armor.
+  const formerAlly = createPlacedUnit("grunt", TURN_SIDES.ENEMY, 3, 2);
   const battleState = createTestBattleState({
     playerUnits: [player],
     enemyUnits: [zombie, formerAlly],
@@ -167,6 +169,9 @@ test("zombified enemy units lash out at adjacent former allies", () => {
 
   assert.equal(step.type, "attack");
   assert.ok(liveFormerAlly.current.hp < previousHp);
+  assert.ok(system.presentationEvents.some((event) =>
+    event.type === "strike" && event.attackerId === zombie.id && event.targetId === formerAlly.id && event.damage > 0
+  ));
   assert.ok(system.state.log.some((entry) => String(entry.message ?? entry).includes("zombified")));
 });
 

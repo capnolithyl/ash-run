@@ -62,7 +62,7 @@ function scoreLoadedPassengerPosition(state, passenger, tile) {
   const nextThreatMargin = getPlayerMovementThreatMargin(state, positionedPassenger, tile);
 
   return (
-    getStrategicObjectiveScore(state, positionedPassenger, tile) -
+    getStrategicObjectiveScore(state, passenger, tile) -
     10 +
     (currentThreatMargin <= 0 && nextThreatMargin > 0 ? 26 : 0)
   );
@@ -91,6 +91,12 @@ export function getBestRunnerTransportPlan(state, runner, reachableTiles) {
   for (const passenger of passengers) {
     const footObjectiveScore = carriedPassenger ? Number.NEGATIVE_INFINITY : getBestFootObjectiveScore(state, passenger);
     const originalPassengerPosition = { x: passenger.x, y: passenger.y };
+    // Route improvement must be measured from the passenger’s actual starting tile,
+    // not the hypothetical runner destination. Otherwise transport is compared
+    // against a foot plan with progress credit the transport can never earn.
+    // Existing cargo keeps the absolute-position comparison between carry
+    // and unload plans, so a useful immediate drop-off remains attractive.
+    const originalPassenger = { ...passenger, ...originalPassengerPosition };
     const currentPassengerThreatMargin = getPlayerMovementThreatMargin(state, passenger, originalPassengerPosition);
 
     for (const moveTile of reachableTiles) {
@@ -101,7 +107,11 @@ export function getBestRunnerTransportPlan(state, runner, reachableTiles) {
       passenger.x = moveTile.x;
       passenger.y = moveTile.y;
 
-      const carryScore = scoreLoadedPassengerPosition(state, passenger, moveTile);
+      const carryScore = scoreLoadedPassengerPosition(
+        state,
+        carriedPassenger ? passenger : originalPassenger,
+        moveTile
+      );
       const carryType = currentPassengerThreatMargin <= 0 && getPlayerMovementThreatMargin(state, passenger, moveTile) > 0
         ? "extract-and-retreat"
         : carriedPassenger
