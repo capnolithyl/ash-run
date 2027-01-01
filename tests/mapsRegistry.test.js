@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { BUILDING_KEYS } from "../src/game/core/constants.js";
 import { expandMapBundleDefinitions } from "../src/game/content/mapEditor.js";
 import { TUTORIAL_IDS } from "../src/game/content/tutorial.js";
+import { UNIT_CATALOG } from "../src/game/content/unitCatalog.js";
 import {
   getMapById,
   getRunMapPoolForStage,
@@ -348,4 +349,40 @@ test("upserting the same custom map id replaces the previous registry entry", ()
   assert.equal(matchingMaps[0].name, "Custom District Redux");
   assert.equal(matchingMaps[0].width, 10);
   assert.equal(matchingMaps[0].height, 6);
+});
+
+test("Blackwater Lock and Signal Ridge have ten stage-matched run variants", () => {
+  const expectedFamilies = [
+    { id: "blackwater-lock", goal: "hq-capture", firstWave: 5, trigger: "player-turns-completed" },
+    { id: "signal-ridge", goal: "rescue", firstWave: 3, trigger: "rescue-picked-up" }
+  ];
+  for (const { id, goal, firstWave, trigger } of expectedFamilies) {
+    const family = getSandboxMapFamilies().find((candidate) => candidate.id === id);
+    assert.equal(family?.stages.length, 10);
+    let previousPressure = 0;
+    const firstMap = getMapById(`${id}-stage-1`);
+    for (let stage = 1; stage <= 10; stage += 1) {
+      const map = getMapById(`${id}-stage-${stage}`);
+      assert.ok(map);
+      assert.equal(map.goal.type, goal);
+      assert.deepEqual(map.runStages, [stage]);
+      assert.deepEqual(map.tiles, firstMap.tiles);
+      assert.equal(map.playerSpawns.length, 6);
+      assert.ok(map.units.every((unit) => unit.owner === "enemy"));
+      assert.equal(resolveSandboxMapId(id, stage), map.id);
+      assert.ok(getRunMapPoolForStage(stage).some((candidate) => candidate.id === `${map.id}-run`));
+      const waves = map.reinforcements ?? [];
+      assert.equal(waves.length, stage >= firstWave ? 1 : 0);
+      if (waves.length) {
+        assert.equal(waves[0].trigger.type, trigger);
+        assert.equal(waves[0].maxActivations, 1);
+      }
+      const pressure = [...map.units, ...waves.flatMap((wave) => wave.units)].reduce(
+        (total, unit) => total + UNIT_CATALOG[unit.unitTypeId].cost * (1 + (unit.level - 1) * 0.18),
+        0
+      );
+      assert.ok(pressure > previousPressure, `${id} stage ${stage} should increase authored pressure`);
+      previousPressure = pressure;
+    }
+  }
 });

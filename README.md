@@ -11,7 +11,7 @@ The prototype already supports a full desktop play loop:
 - Development title shell with `New Run`, `Continue`, `Skirmish`, `Sandbox`, `Tutorial`, `Progression`, `Options`, and `Quit`
 - 3 manual save slots with slot summaries and last-played metadata
 - Commander selection, slot assignment, and opening-squad drafting before run start
-- 10-map runs sampled from a 20-map authored pool
+- 10-map runs sampled from six authored map families (60 stage-specific variants)
 - Map-based mission goals: Rout, HQ Capture, Rescue, Defend, and Survive
 - Persistent survivor rosters with XP, levels, rolled stat growth, and permadeath
 - Standalone skirmish setup with commander picks, map selection, and economy sliders
