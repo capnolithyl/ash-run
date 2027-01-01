@@ -22,6 +22,9 @@ export const appShellCommanderSliderMethods = {
       sliderState.trackIndex = metrics.homeStartIndex;
     }
 
+    // Do not open a different commander's hover card just because the track
+    // slid underneath a stationary cursor. A subsequent pointer move restores it.
+    metrics.track.classList.add("commander-slider__track--hover-suppressed");
     sliderState.trackIndex += direction;
     sliderState.transitioning = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     this.setCommanderSliderTrackPosition(metrics, sliderState.trackIndex, {

@@ -2727,7 +2727,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/styles/scenes/setup.css",
     "kind": "style",
-    "byteSize": 21014,
+    "byteSize": 21542,
     "environment": "development"
   },
   {
@@ -2769,7 +2769,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/appShell/commanderSliderMethods.js",
     "kind": "script",
-    "byteSize": 7983,
+    "byteSize": 8221,
     "environment": "development"
   },
   {
@@ -2787,7 +2787,7 @@ export const ASSET_PRELOAD_MANIFEST = [
   {
     "url": "./src/ui/appShell/inputMethods.js",
     "kind": "script",
-    "byteSize": 19819,
+    "byteSize": 20138,
     "environment": "development"
   },
   {
@@ -2972,4 +2972,4 @@ export const ASSET_PRELOAD_MANIFEST = [
   }
 ];
 
-export const ASSET_PRELOAD_TOTAL_BYTES = 109675126;
+export const ASSET_PRELOAD_TOTAL_BYTES = 109676211;
