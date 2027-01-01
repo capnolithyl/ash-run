@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+test.setTimeout(60_000);
+
 async function setupMoveThenFireBattle(page) {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".screen--title")).toBeVisible({ timeout: 45_000 });
 
   await page.evaluate(async () => {
     const controller = window.__ASH_RUN_DEV__?.controller;

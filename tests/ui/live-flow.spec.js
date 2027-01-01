@@ -129,7 +129,8 @@ async function expectCommanderSelectHoverStable(page, selector, { overlayCommand
 
   const before = await getCommanderSelectGeometrySnapshot(page);
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(360);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000})
+    .toEqual(overlayCommanderId?[overlayCommanderId]:[]);
   const after = await getCommanderSelectGeometrySnapshot(page);
 
   const hoverState = await target.evaluate((element) => {
@@ -158,7 +159,7 @@ async function expectCommanderSelectHoverStable(page, selector, { overlayCommand
 
 async function expectCommanderSelectClickStable(page, selector) {
   await page.mouse.move(1, 1);
-  await page.waitForTimeout(220);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000}).toEqual([]);
 
   const before = await getCommanderSelectGeometrySnapshot(page);
   await page.locator(selector).click({ force: true });
@@ -233,7 +234,7 @@ test("commander select opens with cached art and stable layout", async ({ page }
     { overlayCommanderId: "atlas" },
   );
   await page.mouse.move(1, 1);
-  await page.waitForTimeout(220);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000}).toEqual([]);
   expect(await getVisibleCommanderDetailOverlays(page)).toEqual([]);
 
   const viperCard = page.locator(
@@ -242,10 +243,10 @@ test("commander select opens with cached art and stable layout", async ({ page }
   const viperBox = await viperCard.boundingBox();
   expect(viperBox).not.toBeNull();
   await page.mouse.move(viperBox.x + viperBox.width / 2, viperBox.y + viperBox.height / 2);
-  await page.waitForTimeout(60);
-  expect(await getVisibleCommanderDetailOverlays(page)).toEqual([]);
+  const overlayDelay = await viperCard.locator(".commander-card__hover-overlay").evaluate(el => getComputedStyle(el).transitionDelay);
+  expect(overlayDelay).toBe("0.12s");
   await page.mouse.move(1, 1);
-  await page.waitForTimeout(220);
+  await expect.poll(()=>getVisibleCommanderDetailOverlays(page), {timeout:3000}).toEqual([]);
 
   await expectCommanderSelectHoverStable(page, '[data-action="commander-slider-next"]');
   await expectCommanderSelectHoverStable(page, '[data-action="open-run-loadout"]');

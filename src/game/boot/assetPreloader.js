@@ -10,8 +10,50 @@ const BOOT_FONT_DESCRIPTORS = [
 ];
 
 const DEFAULT_PRELOAD_CONCURRENCY = 8;
-const DEFAULT_AUDIO_TIMEOUT_MS = 10000;
 const DEFAULT_FETCH_TIMEOUT_MS = 8000;
+const DEFAULT_OPTIONAL_ASSET_TIMEOUT_MS = 12000;
+
+// Phaser already fetches and decodes its registered assets; duplicating those
+// requests with HTML media/image elements adds memory and startup contention.
+// The current JS/CSS dependency graph is loaded by the browser/Vite itself.
+export function selectBootCacheManifest(manifest, phaserAssetUrls) {
+  // The generated manifest URL-encodes spaces, while Phaser catalog URLs
+  // use the original filenames. Normalize both when detecting duplicates.
+  const normalize = (url) => {
+    try { return decodeURI(url); } catch { return url; }
+  };
+  const covered = new Set(phaserAssetUrls.map(normalize));
+  return manifest.filter((asset) =>
+    !covered.has(normalize(asset.url)) && !["script", "style"].includes(asset.kind));
+}
+
+// Prioritize the actual title and commander-select assets; the remainder
+// still warms in the background after the interactive title is available.
+export function partitionBootCacheManifest(assets) {
+  const blocking = [], background = [];
+  for (const asset of assets) {
+    const path = asset.url.replaceAll("%20", " ");
+    const titleOrSelectionArt = /\/img\/(ui|logos|splash)\//.test(path)
+      || /\/img\/commanders\/.* - Info\.png$/i.test(path);
+    (asset.kind === "font" || asset.kind === "cursor" || titleOrSelectionArt
+      ? blocking : background).push(asset);
+  }
+  return {blocking, background};
+}
+
+async function withOptionalAssetDeadline(asset, load, timeoutMs) {
+  let timer;
+  try {
+    return await Promise.race([
+      Promise.resolve().then(load),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`Optional preload timed out: ${asset.url}`)), timeoutMs);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export async function preloadAssetManifest(assetManifest = [], options = {}) {
   const environment = options.environment ?? getDefaultPreloadEnvironment();
@@ -54,7 +96,7 @@ export async function preloadAssetManifest(assetManifest = [], options = {}) {
       nextAssetIndex += 1;
 
       try {
-        await preloadAsset(asset, loaders);
+        await withOptionalAssetDeadline(asset, () => preloadAsset(asset, loaders), options.assetTimeoutMs ?? DEFAULT_OPTIONAL_ASSET_TIMEOUT_MS);
       } catch (error) {
         failures.push({ asset, error });
         logger?.warn?.(
@@ -108,7 +150,7 @@ export async function waitForBootFonts(options = {}) {
 
 function createDefaultAssetPreloadLoaders(options = {}) {
   return {
-    audio: (asset) => preloadAudioAsset(asset, options),
+    audio: (asset) => preloadFetchAsset(asset, options),
     cursor: (asset) => preloadCursorAsset(asset, options),
     font: (asset) => preloadFontAsset(asset, options),
     image: (asset) => preloadImageAsset(asset, options),
@@ -197,55 +239,6 @@ function preloadImageAsset(asset, options) {
     if (image.complete && image.naturalWidth !== 0) {
       image.onload();
     }
-  });
-}
-
-function preloadAudioAsset(asset, options) {
-  const AudioCtor = options.AudioCtor ?? globalThis.Audio;
-
-  if (!AudioCtor) {
-    return preloadFetchAsset(asset, options);
-  }
-
-  return new Promise((resolve, reject) => {
-    const audio = new AudioCtor();
-    const url = resolveAssetUrl(asset.url, options.baseUrl);
-    const timeoutMs = options.audioTimeoutMs ?? DEFAULT_AUDIO_TIMEOUT_MS;
-    let settled = false;
-    const timeout = setTimeout(() => {
-      settle(() => reject(new Error(`Audio preload timed out: ${asset.url}`)));
-    }, timeoutMs);
-
-    const cleanup = () => {
-      clearTimeout(timeout);
-      audio.removeEventListener?.("canplay", handleReady);
-      audio.removeEventListener?.("canplaythrough", handleReady);
-      audio.removeEventListener?.("loadeddata", handleReady);
-      audio.removeEventListener?.("error", handleError);
-    };
-    const settle = (handler) => {
-      if (settled) {
-        return;
-      }
-
-      settled = true;
-      cleanup();
-      handler();
-    };
-    function handleReady() {
-      settle(resolve);
-    }
-    function handleError() {
-      settle(() => reject(new Error(`Audio failed to preload: ${asset.url}`)));
-    }
-
-    audio.preload = "auto";
-    audio.addEventListener?.("canplay", handleReady, { once: true });
-    audio.addEventListener?.("canplaythrough", handleReady, { once: true });
-    audio.addEventListener?.("loadeddata", handleReady, { once: true });
-    audio.addEventListener?.("error", handleError, { once: true });
-    audio.src = url;
-    audio.load?.();
   });
 }
 
