@@ -201,6 +201,7 @@ Use a dedicated FTP account or directory for the subdomain. The workflow intenti
 - `yarn build:dev` - create the full-feature web build in `dist-dev/`
 - `yarn test` - run the Node test suite
 - `yarn test:playthrough` - run the forced full-run smoke check
+- `npm run test:simulate -- --help` - genuine headless player-agent runs with reports (see [automated playtesting](docs/planning/automated-playtesting.md))
 - `yarn test:ui` - run Playwright UI and visual regression coverage
 - `yarn test:ui:prod` - smoke-test the restricted production profile
 - `yarn test:package:profiles` - smoke-test both previously packaged Windows executables

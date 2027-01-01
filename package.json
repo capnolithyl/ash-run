@@ -27,7 +27,8 @@
     "test:ui:update": "playwright test --update-snapshots",
     "package": "node scripts/package.mjs production",
     "package:prod": "node scripts/package.mjs production",
-    "package:dev": "node scripts/package.mjs development"
+    "package:dev": "node scripts/package.mjs development",
+    "test:simulate": "node scripts/simulate-run.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"
