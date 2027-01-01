@@ -105,3 +105,11 @@ The subsequent matrix (53165209213 and 53165210634) passed core, 1366×768 and 1
 Both wide skirmish commander baselines differed identically (16,104 pixels) after the frame-layout fix. Inspected each Windows expected/actual/diff: the art fills the bounded portrait without overlapping the subtitle, with no other layout regression. Update only the two mismatching baselines. The geometry assertions remain active.
 
 Preserve mission drawer keyboard focus when battle HUD is replaced within the same session. Synchronize the gamepad test's press and release with rendered frames, wait for the real commander hover transition to settle, and measure tutorial camera stability from the actual Redo click.
+
+### Follow-up: reinforcement palette and headless WebGL
+
+Runs 53168021512 and 53168029354 passed every visual shard and core. A repeated reinforcement-editor assertion (one unit, zero trigger tiles) was traced to the forced click failing to select Trigger Tile after the scrollable palette rebuilt. The Windows trace shows the active tool still reading Grunt Reinforcement. Use ordinary Playwright actionability, verify that the palette is open and Trigger Tile becomes active, then still paint the canvas and assert both counts and overflow bounds. No gameplay assertion was removed.
+
+One commander-hover failure showed a newly slid portrait remaining under the stationary pointer. Suppress mouse-only portrait hover until the next deliberate pointer movement following slider movement; keyboard focus remains available. Assert suppression after the transition and release on pointer movement.
+
+One 2560px cold-boot timeout was independently traced to a Phaser WebGL framebuffer creation exception and context loss; all 162 recorded HTTP responses were 200. In the combat setup alone, recover once from that exact pre-game exception with an annotated reload. Other errors, a second exception, and every subsequent battle assertion still fail normally. No blanket Playwright retries.

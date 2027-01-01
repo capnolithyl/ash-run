@@ -271,7 +271,12 @@ test("commander select opens with cached art and stable layout", async ({ page }
   await page.evaluate(() => {
     document.querySelector('[data-action="commander-slider-next"]')?.click();
   });
+  const track = page.locator('[data-role="commander-slider-track"]');
+  await expect(track).toHaveClass(/commander-slider__track--hover-suppressed/);
+  await expect(track).not.toHaveClass(/commander-slider__track--moving/);
   await expect.poll(() => getVisibleCommanderDetailOverlays(page), { timeout: 3000 }).toEqual([]);
+  await page.mouse.move(1, 1);
+  await expect(track).not.toHaveClass(/commander-slider__track--hover-suppressed/);
 });
 
 test("new run flow reaches battle from the live app", async ({ page }) => {

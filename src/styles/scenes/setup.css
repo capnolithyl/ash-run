@@ -328,6 +328,21 @@
   transition-delay: 120ms;
 }
 
+/* A track moving under a stationary mouse must not open a different portrait's
+   tooltip. Keyboard focus still reveals its description. */
+[data-screen-id="commander-select"] .commander-slider__track--hover-suppressed
+  .commander-card:not(:focus-visible) .commander-card__hover-overlay {
+  opacity: 0;
+  transition: none;
+}
+
+[data-screen-id="commander-select"] .commander-slider__track--hover-suppressed
+  .commander-card:not(:focus-visible) .commander-card__info-image {
+  opacity: 1;
+  filter: none;
+  transition: none;
+}
+
 @media (min-width: 1560px) {
   [data-screen-id="commander-select"] .commander-slider {
     --commander-visible-count: 3;
