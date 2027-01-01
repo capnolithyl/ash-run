@@ -3,7 +3,7 @@
 ## Purpose
 
 Player-side AI can play the real ten-stage run loop in Node without a display,
-Electron, LLM, account, or player save. This is a balance and exploit probe,
+Electron, account, or player save. The optional LLM profile requires a reachable compatible inference server. This is a balance and exploit probe,
 not a replacement for human testing. It does not change enemy AI, map data,
 combat balance, upgrade eligibility, or victory rules. The existing
 `test:playthrough` forced-outcome smoke test is separate and is **not** balance evidence.
@@ -47,6 +47,69 @@ Options:
 - `--fail-on-afk-win` makes a batch fail if an AFK survival win is observed.
   This is intentionally opt-in until the owner fixes/reviews the baseline.
 
+### Optional local LLM player (Qwen/Radiance)
+
+The `llm` profile calls a configured OpenAI-compatible `/chat/completions`
+endpoint directly, without Mikan's companion prompts, memory, tools, voice,
+or a cloud service. It uses the same production controller, legal movement,
+combat, enemy AI, map objectives, reward and gear rules as scripted profiles.
+Start with one local pilot on the inference PC:
+
+```bash
+# Verify the actual server address and model ID first.
+curl -s http://127.0.0.1:8080/v1/models
+
+npm run test:simulate -- --profiles llm --loadouts balanced --jobs 1 --seeds 1 --llm-url http://127.0.0.1:8080/v1 --llm-model qwen4-35b-a3b-iq4r --timeout-ms 3600000
+```
+
+Use the API URL and model ID returned by the installed server; the defaults
+above are configurable, not proof of the current Radiance listen address.
+For a matched comparison use `--profiles llm,balanced,aggressive` with the
+same loadout, commander and seeds. Start with one seed and `--jobs 1` to avoid
+competing with Mikan's interactive inference. Use `--max-turns 2` to smoke-test
+quickly, then omit it for a complete run. The owner-selected starting loadout
+is deliberately fixed per case, so the comparison isolates the player policy.
+
+The model receives the actual current mission, terrain grid, buildings,
+visible units (health, ammo, stamina, stats, gear, status), commanders,
+effective upgrades and legal movement/action options including damage and
+counterattack forecasts. It chooses numbered menu entries, not executable
+commands or state mutations. The menu is not a heuristic shortlist; unusually
+large menus first ask it to select a ready unit, then list every candidate for
+that unit. The game validates the resulting action again. If movement changes
+the board, the model chooses from the remaining legal actions. It also chooses
+when to end a turn, powers, optional post-attack moves, rewards and gear.
+Only forced single-option transitions and non-strategic naming are automatic.
+No future map sequence, future reinforcement schedule, RNG, files, private
+memory or production data is sent to the inference endpoint.
+
+Options:
+- `--llm-url` API base (default `http://127.0.0.1:8080/v1`), `--llm-model`
+  (default `qwen4-35b-a3b-iq4r`). An optional authentication token may be set
+  in `ASH_RUN_LLM_API_KEY`; it is never written to reports. Use only a server
+  you intend to receive the game's data.
+- `--llm-max-tokens 512`, `--llm-temperature 0.2`, `--llm-timeout-ms 60000`
+  per request, `--llm-max-requests 2000` per run, `--llm-retries 1`, and
+  `--llm-menu-chars 32000` before splitting a large action menu. If the
+  server spends the entire response budget reasoning, disable reasoning
+  at the server or increase the token limit. Only final answer content is
+  interpreted. Time budget defaults to one hour for a matrix containing LLM
+  cases, versus three minutes for scripted-only batches; configurable up
+  to four hours.
+- `--llm-quiet` suppresses live chosen-action and short explanation lines.
+  The same decisions remain in the case JSON. Inference time, requests,
+  invalid outputs, connection failures and reported token usage are recorded.
+  Missing usage is not counted as zero-token inference. Model choices need
+  not be reproducible even with a fixed game seed and low temperature.
+
+A malformed or out-of-range response is retried within the request budget;
+  permanent API errors, exhausted retries or a request limit stop the case
+  with a diagnostic error, never an undisclosed scripted fallback. A legal
+  poor decision still counts as a real gameplay outcome. HTTP fixtures in
+  CI exercise actual requests, strict menu validation, reward progression,
+  eligible gear, budgets and worker/report flow without needing live Qwen.
+  Real model performance must be measured separately on the user's PC.
+
 ### How policies differ
 
 | Profile | Intent |
@@ -60,6 +123,7 @@ Options:
 | Avoiding | No initiated attacks, prioritize avoiding threats |
 | Weird | Favor capture, support, transport, and seeded score perturbation |
 | Nonsense | Random legal moves/actions; may end turn early |
+| LLM | Direct model chooses from the full legal menu, no tactical scoring |
 | AFK | Exactly End Turn in battle; legal reward decisions between maps |
 | Pacifist / speedrunner | Noncombat objectives / prioritize objective completion |
 
@@ -151,3 +215,8 @@ trace digest, active play and legal reward offers, and correct AFK flagging.
 The tool lives under scripts/; it has no production UI or bundle dependency.
 
 CI follow-up: the enemy transport boarding scorer now compares the passenger’s original position against the transport destination, preserving the existing cargo/drop-off behavior. Earlier pilot results predate that AI fix; rerun matched scenarios before comparing balance.
+
+Post-victory reporting: fully resolved battle results remain wins/losses if
+advancement or reward inference fails afterward. The run reports the separate
+`progressionFailure` (map, stage, phase, reason), retaining map win statistics
+and AFK exploit flags. This is covered by the invalid-reward HTTP fixture.

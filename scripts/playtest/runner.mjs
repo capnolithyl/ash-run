@@ -11,6 +11,7 @@ import { getSlipstreamTiles } from "../../src/game/simulation/playerActions/shar
 import { createNewRunState } from "../../src/game/state/runFactory.js";
 import { getMapById, getRunMapPoolForStage } from "../../src/game/content/maps.js";
 import { PROFILES, choosePlan, chooseActualAction, chooseReward, chooseGearUnit, makeAgentRandom, resolveLoadout } from "./agent.mjs";
+import { createLlmPolicy } from "./llm.mjs";
 const digest=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const clone=structuredClone;
 const alive=state=>getLivingUnits(state,"player");
@@ -147,7 +148,7 @@ function observeBattle(battle,stage,tracker){
   if(damaged){stage.firstDamageTurn??=s.turn.number;tracker.damageInTurn=true;}
 }
 function clearAck(battle){while(battle.acknowledgeLevelUp()){}}
-async function executePlan(controller,profile,rng,plan,stage){
+async function executePlan(controller,profile,rng,plan,stage,llm=null){
   const battle=controller.battleSystem,s=battle.state;
   const actor=findUnitById(s,plan.unitId);
   if(!actor||actor.owner!=="player"||actor.hasMoved||actor.transport?.carriedByUnitId)throw Error("Illegal candidate actor");
@@ -161,7 +162,7 @@ async function executePlan(controller,profile,rng,plan,stage){
   controller.syncBattleState();
   const actual=findUnitById(s,actor.id);
   if(!actual)throw Error("Actor removed during legal move");
-  const action=chooseActualAction(s,actual,profile,rng,plan);
+  const action=llm ? await llm.actualAction(s,actual,plan,stage.stage) : chooseActualAction(s,actual,profile,rng,plan);
   if(!action)throw Error("No legal pending action");
   let ok=false;
   switch(action.kind){
@@ -196,7 +197,10 @@ async function executePlan(controller,profile,rng,plan,stage){
     // policies; declining is a legal UI action.
     const u=findUnitById(s,s.pendingAction.unitId);
     const options=u?getSlipstreamTiles(s,u):[];
-    if(options.length && ["avoid","turtle","defensive","cheese"].includes(profile.mode==="active"?profile.id:profile.mode)){
+    if(llm && options.length){
+      const tile=await llm.slipstream(s,u,options,stage.stage);
+      if(tile&&battle.handleTileSelection(tile.x,tile.y))entry.slipstream=tile;
+    }else if(options.length && ["avoid","turtle","defensive","cheese"].includes(profile.mode==="active"?profile.id:profile.mode)){
       const foes=getLivingUnits(s,"enemy");
       const safe=p=>foes.length?Math.min(...foes.map(e=>Math.abs(p.x-e.x)+Math.abs(p.y-e.y))):0;
       options.sort((a,b)=>safe(b)-safe(a));
@@ -211,19 +215,19 @@ async function executePlan(controller,profile,rng,plan,stage){
   clearAck(battle);
   await controller.persistCurrentRun();
 }
-async function progressReward(controller,profile,rng,report,maxTransitions=16){
+async function progressReward(controller,profile,rng,report,llm=null,maxTransitions=16){
   for(let i=0;i<maxTransitions;i++){
     const state=controller.state;
     if(state.runStatus==="reward"){
       const choices=state.runState.pendingRewardChoices;
-      const reward=chooseReward(choices,state.runState.roster,profile,rng);
+      const reward=llm?await llm.reward(choices,state.runState):chooseReward(choices,state.runState.roster,profile,rng);
       if(!reward)throw Error("Empty reward offer");
       const entry={afterStage:state.runState.mapIndex,offered:choices.map(c=>c.id),offeredKinds:choices.map(c=>c.type==="unit"?"unit:"+c.unitTypeId:c.id),chosen:reward.id,chosenKind:reward.type==="unit"?"unit:"+reward.unitTypeId:reward.id,type:reward.type};
       report.rewards.push(entry);
       await controller.selectRunReward(reward.id);
     }else if(state.runStatus==="reward-equip"){
       const reward=state.runState.pendingGearReward;
-      const unit=chooseGearUnit(state.runState.roster,reward,profile,rng);
+      const unit=llm?await llm.gear(state.runState.roster,reward,state.runState.mapIndex):chooseGearUnit(state.runState.roster,reward,profile,rng);
       report.gear.push({afterStage:state.runState.mapIndex,gear:reward.id,unit:unit?.unitTypeId??null});
       if(unit)await controller.equipPendingRunGear(unit.id);
       else await controller.discardPendingRunGear();
@@ -235,9 +239,10 @@ async function progressReward(controller,profile,rng,report,maxTransitions=16){
   throw new Limit("progression-loop");
 }
 
-export async function runSimulation(config={}){
+export async function runSimulation(config={}, {onLlmDecision}={}){
   const options={seed:1,agentSeed:1,profile:"balanced",loadout:"balanced",commander:"atlas",tier:0,maxTurns:35,maxActions:500,maxEnemySteps:100,timeoutMs:120000,...config};
-  const profile=PROFILES[options.profile];
+  const profile=options.profile==="llm"?PROFILES.balanced:PROFILES[options.profile];
+  if(options.profile==="llm"&&!options.llm)throw Error("LLM profile needs API configuration");
   if(!profile)throw Error("Unknown profile "+options.profile);
   if(!Number.isSafeInteger(options.seed)||options.seed<0)throw Error("Seed must be a nonnegative safe integer");
   if(!Number.isInteger(options.tier)||options.tier<0||options.tier>3)throw Error("Tier must be 0–3");
@@ -250,6 +255,7 @@ export async function runSimulation(config={}){
     controller.checkLimit=()=>{if(performance.now()-started>=options.timeoutMs)throw new Limit("wall-clock-limit");};
     const report={config:options,outcome:"error",mapsCleared:0,stages:[],rewards:[],gear:[],credits:0,turns:0,actions:0};
     let stage=null,battle=null,stageStart=0;
+    const llm=options.profile==="llm"?createLlmPolicy(options.llm,()=>options.timeoutMs-(performance.now()-started),report,onLlmDecision):null;
     try{
       await controller.initialize();
       controller.openNewRun();
@@ -290,7 +296,7 @@ export async function runSimulation(config={}){
           if(s.turn.activeSide!==TURN_SIDES.PLAYER)throw Error("Unexpected active side at player boundary");
           clearAck(battle);
           // Powers are only used through normal charge and once-per-turn checks.
-          if(!["afk","stationary","avoid"].includes(profile.mode)&&s.player.charge>=getCommanderPowerMaxForSide(s,"player")&&s.player.powerUsedTurn!==s.turn.number){
+          if(!llm&&!["afk","stationary","avoid"].includes(profile.mode)&&s.player.charge>=getCommanderPowerMaxForSide(s,"player")&&s.player.powerUsedTurn!==s.turn.number){
             if(battle.activatePower()){
               if(s.pendingAction?.mode==="air-strike"){
                 const foes=getLivingUnits(s,"enemy");
@@ -304,9 +310,20 @@ export async function runSimulation(config={}){
           while(!s.victory){
             controller.checkLimit();
             if(decisions>=options.maxActions)throw new Limit("battle-action-limit");
-            const plan=choosePlan(s,profile,rng);
+            const powerAvailable=s.player.charge>=getCommanderPowerMaxForSide(s,"player")&&s.player.powerUsedTurn!==s.turn.number;
+            const plan=llm?await llm.plan(s,stageNumber,powerAvailable):choosePlan(s,profile,rng);
             if(!plan)break;
-            await executePlan(controller,profile,rng,plan,stage);decisions++;
+            if(plan.kind==="power"){
+              if(!powerAvailable||!battle.activatePower())throw Error("Game rejected chosen commander power");
+              if(s.pendingAction?.mode==="air-strike"){
+                const target=await llm.powerTarget(s,stageNumber);
+                if(!battle.handleTileSelection(target.x,target.y))throw Error("Game rejected power target");
+              }
+              stage.trace.push({turn:s.turn.number,action:"power"});tally(stage.actions,"power");decisions++;
+              controller.observe();clearAck(battle);await controller.persistCurrentRun();
+              continue;
+            }
+            await executePlan(controller,profile,rng,plan,stage,llm);decisions++;
           }
           if(s.victory)break;
           const oldTurn=s.turn.number;
@@ -328,16 +345,34 @@ export async function runSimulation(config={}){
         stage.survivors=alive(s).length;
         stage.playerLosses=[...initialIds].filter(id=>!s.player.units.some(u=>u.id===id&&u.current.hp>0)).length;
         stage.endRoster=count(alive(s),"unitTypeId");
-        await controller.persistCurrentRun();
-        if(s.victory.winner==="player"){
-          await controller.advanceRun();
-          report.mapsCleared=controller.state.runState.mapIndex;
-          await progressReward(controller,profile,rng,report);
-        }
-        stage.credits=controller.state.metaState.metaCurrency-startingIntel;
-        stage.elapsedMs=Math.round(performance.now()-stageStart);
+        // A resolved battle stays resolved even if persistence, advancement
+        // or the following reward decision fails. Preserve balance evidence.
+        const completedStage=stage;
+        const won=s.victory.winner==="player";
         stage=null;
         battle=null;
+        let phase="save";
+        try{
+          await controller.persistCurrentRun();
+          if(won){
+            phase="advance";
+            await controller.advanceRun();
+            report.mapsCleared=controller.state.runState.mapIndex;
+          }
+        }catch(error){
+          report.progressionFailure={afterStage:completedStage.stage,mapId:completedStage.mapId,phase,reason:error.message};
+          throw error;
+        }finally{
+          completedStage.credits=controller.state.metaState.metaCurrency-startingIntel;
+          completedStage.elapsedMs=Math.round(performance.now()-stageStart);
+        }
+        if(won){
+          try{await progressReward(controller,profile,rng,report,llm);}
+          catch(error){
+            report.progressionFailure={afterStage:completedStage.stage,mapId:completedStage.mapId,phase:"reward",reason:error.message};
+            throw error;
+          }
+        }
       }
       report.outcome=controller.state.runStatus==="complete"?"clear":"defeat";
     }catch(error){
@@ -361,7 +396,7 @@ export async function runSimulation(config={}){
     report.playerTurnsCompleted=report.stages.reduce((sum,m)=>sum+(m.playerTurnsCompleted??0),0);
     report.actions=report.stages.reduce((sum,m)=>sum+m.trace.length,0);
     report.elapsedMs=Math.round(performance.now()-started);
-    report.traceDigest=digest({config:options,runSeed:report.runSeed,mapSequence:report.mapSequence,stages:report.stages.map(({elapsedMs,...r})=>r),rewards:report.rewards,gear:report.gear,credits:report.credits,outcome:report.outcome});
+    report.traceDigest=digest({config:options,runSeed:report.runSeed,mapSequence:report.mapSequence,stages:report.stages.map(({elapsedMs,...r})=>r),rewards:report.rewards,gear:report.gear,credits:report.credits,outcome:report.outcome,progressionFailure:report.progressionFailure});
     return report;
   });
 }
